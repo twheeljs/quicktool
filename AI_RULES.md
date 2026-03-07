@@ -33,7 +33,7 @@ Example:
 
 Each tool page should contain:
 
-1 Tool UI  
+1 Start  
 2 Description  
 3 How to use  
 4 Example  

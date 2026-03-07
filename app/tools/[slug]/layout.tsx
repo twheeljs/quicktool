@@ -40,7 +40,7 @@ export default async function ToolSegmentLayout({ children, params }: Props) {
         <h1 className="text-2xl font-semibold mb-1">{meta.name}</h1>
         {meta.description ? <p className="text-gray-600 mb-4">{meta.description}</p> : null}
 
-        <ToolSection id="tool-ui" title="Tool UI" prose={false}>{children}</ToolSection>
+        <ToolSection id="tool-ui" title="Start" prose={false}>{children}</ToolSection>
 
         {([
           { id: 'description', title: 'Description', Node: Description },
@@ -62,7 +62,7 @@ export default async function ToolSegmentLayout({ children, params }: Props) {
         <div>
           <div className="text-xs font-semibold uppercase tracking-wide text-gray-600 mb-2">On this page</div>
           <ul className="text-sm space-y-1">
-            <li><a className="hover:underline" href="#tool-ui">Tool UI</a></li>
+            <li><a className="hover:underline" href="#tool-ui">Start</a></li>
             {Description ? <li><a className="hover:underline" href="#description">Description</a></li> : null}
             {HowTo ? <li><a className="hover:underline" href="#how-to-use">How to Use</a></li> : null}
             {Example ? <li><a className="hover:underline" href="#example">Example</a></li> : null}

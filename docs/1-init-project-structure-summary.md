@@ -17,7 +17,7 @@
 
 - Use a bundler-friendly loader map to avoid “Cannot find module …” from import(variablePath) (lib/tools/loaders.ts)
 - Keep getMetadata callable on the server; move stateful UI into dedicated client files (tools/*/module.tsx, tools/*/tool-client.tsx)
-- Put shared tool-page chrome + metadata in the segment layout; keep the page focused on Tool UI (app/tools/[slug]/layout.tsx, app/tools/[slug]/page.tsx)
+- Put shared tool-page chrome + metadata in the segment layout; keep the page focused on Start (app/tools/[slug]/layout.tsx, app/tools/[slug]/page.tsx)
 
 ## Issues & Resolutions (Problem → Fix)
 
@@ -43,7 +43,7 @@
 - User: “Initialize the project architecture based on the context” → AI: Scaffolded Next.js App Router skeleton and a modular tool system baseline (app/*, lib/tools/*, tools/*)
 - User: “flow the Next.js project structure… not-found, error, global-error, loading” → AI: Added route boundaries under app/ and app/tools/[slug] (app/not-found.tsx, app/error.tsx, app/global-error.tsx, app/loading.tsx)
 - User: “why do you use Toollayout component, rather than tool layout.tsx” → AI: Explained tradeoffs and recommended segment layout for shared chrome/metadata (app/tools/[slug]/layout.tsx)
-- User: “yes, i prefer the segment layout” → AI: Moved chrome+metadata to segment layout and simplified the page to render Tool UI (app/tools/[slug]/page.tsx)
+- User: “yes, i prefer the segment layout” → AI: Moved chrome+metadata to segment layout and simplified the page to render Start (app/tools/[slug]/page.tsx)
 - User: “follow ai/prompts/refactor to refactor app/tools/layout.tsx” → AI: Extracted ToolSection and reduced repeated section markup (components/ToolSection.tsx, app/tools/[slug]/layout.tsx)
 - User: “/export ./log/init-project-structure.md” → AI: No final reply recorded in the exported log
 

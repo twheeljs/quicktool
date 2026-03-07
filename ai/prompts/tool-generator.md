@@ -27,7 +27,7 @@ Repository constraints (MUST follow)
   - Add module loader to lib/tools/loaders.ts
   - Do NOT use import(variablePath)
 
-Modern tool-page UX spec (MUST implement in Tool UI)
+Modern tool-page UX spec (MUST implement in Start)
 - Primary layout (desktop):
   - Two-panel workspace: Input (left) + Output/Preview (right)
   - A top toolbar row with: Copy Output, Clear, Sample, and one tool-specific action

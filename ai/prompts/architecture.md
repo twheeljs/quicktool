@@ -57,7 +57,7 @@ Output format
   - Footer components (multi-column, legal, sitemap links)
 - Tool module pattern
   - Module interface and server/client boundaries
-  - Section composition: Tool UI + Description + HowTo + Example + FAQ + Related
+  - Section composition: Start + Description + HowTo + Example + FAQ + Related
 - Page designs (describe structure and key UI blocks)
   - Home page layout
   - Category/listing page layout
@@ -83,7 +83,7 @@ Design spec details (MUST include in the answer)
   - Sticky header on scroll for fast back-and-forth between tools
 - In-tool navigation (tool detail page):
   - Optional right sidebar table-of-contents linking to sections:
-    - Tool UI / Description / How to Use / Example / FAQ
+    - Start / Description / How to Use / Example / FAQ
   - Breadcrumbs: Home → Category → Tool
 
 2) Page content guidelines
@@ -97,7 +97,7 @@ Design spec details (MUST include in the answer)
   - Filter chips (category, keywords) and sort (popular/new)
   - Tool cards with name, 1-line description, tags
 - Tool detail:
-  - Above-the-fold: title + short description + workspace (two-panel tool UI)
+  - Above-the-fold: title + short description + workspace (two-panel Start)
   - Tool actions toolbar (copy, clear, sample, download/share when applicable)
   - Settings area (2–4 meaningful options)
   - Below-the-fold: sections (Description/HowTo/Example/FAQ) with anchors
