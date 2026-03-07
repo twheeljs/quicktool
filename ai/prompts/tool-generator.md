@@ -18,6 +18,7 @@ Requirements
 - Modular
 - Reusable
 - SEO-friendly
+- Use shadcn-ui components if available, a popular React component library. avoid using custom components.
 
 Output
 1 React component
