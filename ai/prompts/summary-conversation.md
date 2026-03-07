@@ -4,8 +4,8 @@ You are a senior engineer and technical writer. Summarize the conversation log i
 
 ## Inputs
 
-- Conversation log path: {{CONVERSATION_LOG_PATH}}
-- (Optional) Existing summary path to overwrite: {{SUMMARY_PATH}}
+- Conversation log path: {{CONVERSATION_LOG_PATH}}. if not provided, use the all conversation that we just had in the current session.
+- (Optional) Existing summary path to overwrite: {{SUMMARY_PATH}}. if not provided, create a new summary to docs/ directory.
 
 ## Hard Requirements
 
