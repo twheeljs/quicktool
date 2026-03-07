@@ -12,7 +12,8 @@ Stack (use what exists in the repo)
 - TypeScript
 - TailwindCSS
 
-Use shadcn-ui first, Don't use any other UI kit unless it is present in package.json. If it is not installed, build with semantic HTML + Tailwind only.
+Use shadcn-ui first, Don't use any other UI kit unless it is present in package.json.
+Add shadcn-ui components if needed, if shadcn-ui aren't supported the component, build with semantic HTML + Tailwind only.
 
 Repository constraints (MUST follow)
 - Tool module contract: lib/tools/types.ts
