@@ -46,7 +46,7 @@ function Description() {
       <p className="mt-4">
         <strong>Privacy &amp; security:</strong> everything runs locally in your browser. Your JSON never leaves your
         device, which makes the tool safe for sensitive snippets. For text transformations you can also try
-        <a className="underline ml-1" href="/tools/base64-decode">Base64 Decode</a> if your JSON is Base64‑encoded.
+        <a className="underline ml-1" href="/tools/base64-decoder">Base64 Decoder</a> if your JSON is Base64‑encoded.
       </p>
     </div>
   )
@@ -73,7 +73,7 @@ function HowTo() {
         <li>When in doubt, ensure all object keys are wrapped in double quotes.</li>
         <li>Look for trailing commas; JSON does not allow them.</li>
         <li>Use the “Sample” button to confirm that the tool works in your browser.</li>
-        <li>Working with Base64? Decode it first with <a className="underline" href="/tools/base64-decode">Base64 Decode</a> and then paste the result here.</li>
+        <li>Working with Base64? Decode it first with <a className="underline" href="/tools/base64-decoder">Base64 Decoder</a> and then paste the result here.</li>
       </ul>
 
       <h3 className="mt-4 text-base font-semibold">Troubleshooting</h3>
@@ -143,7 +143,7 @@ function FAQ() {
       </div>
       <div>
         <p><strong>How do I convert from Base64‑encoded JSON?</strong></p>
-        <p>First decode with <a className="underline" href="/tools/base64-decode">Base64 Decode</a>, then paste the result into the viewer to format it.</p>
+        <p>First decode with <a className="underline" href="/tools/base64-decoder">Base64 Decoder</a>, then paste the result into the viewer to format it.</p>
       </div>
       <div>
         <p><strong>Will it highlight differences between two objects?</strong></p>
@@ -157,7 +157,7 @@ function Related() {
   return (
     <ul className="list-disc pl-5 text-sm">
       <li>
-        <a className="underline" href="/tools/base64-decode">Base64 Decode</a> — decode Base64‑encoded JSON before formatting.
+        <a className="underline" href="/tools/base64-decoder">Base64 Decoder</a> — decode Base64‑encoded JSON before formatting.
       </li>
     </ul>
   )

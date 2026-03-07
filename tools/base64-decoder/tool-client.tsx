@@ -1,0 +1,58 @@
+"use client"
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Textarea } from '@/components/ui/textarea'
+import { Card, CardContent } from '@/components/ui/card'
+
+const LS_KEY = 'toolhub:base64-decoder:input'
+
+export function Base64Decode() {
+  const [input, setInput] = useState('SGVsbG8gV29ybGQh')
+  const [error, setError] = useState<string | null>(null)
+  const saveTimer = useRef<number | null>(null)
+
+  useEffect(() => {
+    try { const saved = localStorage.getItem(LS_KEY); if (saved) setInput(saved) } catch {}
+  }, [])
+  useEffect(() => {
+    if (saveTimer.current) window.clearTimeout(saveTimer.current)
+    saveTimer.current = window.setTimeout(() => { try { localStorage.setItem(LS_KEY, input) } catch {} }, 300)
+    return () => { if (saveTimer.current) window.clearTimeout(saveTimer.current) }
+  }, [input])
+
+  const output = useMemo(() => {
+    try { setError(null); return atob(input) } catch { setError('Invalid Base64'); return '' }
+  }, [input])
+
+  const onClear = () => setInput('')
+  const onSample = () => setInput('U2FtcGxlIEJhc2U2NCBkYXRh')
+  const onCopy = async () => { try { await navigator.clipboard.writeText(output) } catch {} }
+
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <Button onClick={onCopy} variant="outline" disabled={!output}>Copy Output</Button>
+        <Button onClick={onClear} variant="outline">Clear</Button>
+        <Button onClick={onSample} variant="outline">Sample</Button>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Textarea
+          className="font-mono min-h-[180px]"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          aria-label="Base64 input"
+          placeholder="Paste Base64 here…"
+        />
+        <Card>
+          <CardContent className="min-h-[180px]">
+            {error ? (
+              <div role="alert" className="border rounded p-2 bg-red-50 text-red-700">{error}</div>
+            ) : (
+              <pre className="overflow-auto whitespace-pre-wrap">{output}</pre>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  )
+}

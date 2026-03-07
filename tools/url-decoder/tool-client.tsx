@@ -4,16 +4,14 @@ import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent } from '@/components/ui/card'
 
-const LS_KEY = 'toolhub:base64-decode:input'
+const LS_KEY = 'toolhub:url-decoder:input'
 
-export function Base64Decode() {
-  const [input, setInput] = useState('SGVsbG8gV29ybGQh')
+export function UrlDecode() {
+  const [input, setInput] = useState('name%3DJohn%20Doe%20%26%20city%3DNew%20York')
   const [error, setError] = useState<string | null>(null)
   const saveTimer = useRef<number | null>(null)
 
-  useEffect(() => {
-    try { const saved = localStorage.getItem(LS_KEY); if (saved) setInput(saved) } catch {}
-  }, [])
+  useEffect(() => { try { const v = localStorage.getItem(LS_KEY); if (v) setInput(v) } catch {} }, [])
   useEffect(() => {
     if (saveTimer.current) window.clearTimeout(saveTimer.current)
     saveTimer.current = window.setTimeout(() => { try { localStorage.setItem(LS_KEY, input) } catch {} }, 300)
@@ -21,11 +19,11 @@ export function Base64Decode() {
   }, [input])
 
   const output = useMemo(() => {
-    try { setError(null); return atob(input) } catch { setError('Invalid Base64'); return '' }
+    try { setError(null); return decodeURIComponent(input) } catch (e: any) { setError('Invalid encoding'); return '' }
   }, [input])
 
   const onClear = () => setInput('')
-  const onSample = () => setInput('U2FtcGxlIEJhc2U2NCBkYXRh')
+  const onSample = () => setInput('q%3DRust%20%26%20page%3D1')
   const onCopy = async () => { try { await navigator.clipboard.writeText(output) } catch {} }
 
   return (
@@ -36,20 +34,10 @@ export function Base64Decode() {
         <Button onClick={onSample} variant="outline">Sample</Button>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Textarea
-          className="font-mono min-h-[180px]"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          aria-label="Base64 input"
-          placeholder="Paste Base64 here…"
-        />
+        <Textarea className="font-mono min-h-[180px]" value={input} onChange={e => setInput(e.target.value)} aria-label="Encoded input" placeholder="Paste percent‑encoded text…" />
         <Card>
           <CardContent className="min-h-[180px]">
-            {error ? (
-              <div role="alert" className="border rounded p-2 bg-red-50 text-red-700">{error}</div>
-            ) : (
-              <pre className="overflow-auto whitespace-pre-wrap">{output}</pre>
-            )}
+            {error ? <div role="alert" className="border rounded p-2 bg-red-50 text-red-700">{error}</div> : <pre className="overflow-auto whitespace-pre-wrap">{output}</pre>}
           </CardContent>
         </Card>
       </div>

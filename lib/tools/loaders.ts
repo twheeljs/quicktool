@@ -1,6 +1,44 @@
 export const moduleLoaders: Record<string, () => Promise<any>> = {
   'json-viewer': () => import('@/tools/json-viewer/module'),
-  'base64-decode': () => import('@/tools/base64-decode/module'),
+  'base64-decoder': () => import('@/tools/base64-decoder/module'),
+  'json-formatter': () => import('@/tools/json-formatter/module'),
+  'json-validator': () => import('@/tools/json-validator/module'),
+  'json-minifier': () => import('@/tools/json-minifier/module'),
+  'json-to-csv': () => import('@/tools/json-to-csv/module'),
+  'csv-to-json': () => import('@/tools/csv-to-json/module'),
+  'json-to-xml': () => import('@/tools/json-to-xml/module'),
+  'xml-to-json': () => import('@/tools/xml-to-json/module'),
+  'json-diff': () => import('@/tools/json-diff/module'),
+  'json-schema-validator': () => import('@/tools/json-schema-validator/module'),
+  'html-encoder': () => import('@/tools/html-encoder/module'),
+  'html-decoder': () => import('@/tools/html-decoder/module'),
+  'unicode-encoder': () => import('@/tools/unicode-encoder/module'),
+  'unicode-decoder': () => import('@/tools/unicode-decoder/module'),
+  'text-to-binary': () => import('@/tools/text-to-binary/module'),
+  'binary-to-text': () => import('@/tools/binary-to-text/module'),
+  'character-counter': () => import('@/tools/character-counter/module'),
+  'text-sorter': () => import('@/tools/text-sorter/module'),
+  'remove-duplicate-lines': () => import('@/tools/remove-duplicate-lines/module'),
+  'remove-whitespace': () => import('@/tools/remove-whitespace/module'),
+  'remove-line-breaks': () => import('@/tools/remove-line-breaks/module'),
+  'reverse-text': () => import('@/tools/reverse-text/module'),
+  'random-text-generator': () => import('@/tools/random-text-generator/module'),
+  'base64-encoder': () => import('@/tools/base64-encoder/module'),
+  'url-encoder': () => import('@/tools/url-encoder/module'),
+  'url-decoder': () => import('@/tools/url-decoder/module'),
+  'timestamp-converter': () => import('@/tools/timestamp-converter/module'),
+  'jwt-decoder': () => import('@/tools/jwt-decoder/module'),
+  'regex-tester': () => import('@/tools/regex-tester/module'),
+  'uuid-generator': () => import('@/tools/uuid-generator/module'),
+  'word-counter': () => import('@/tools/word-counter/module'),
+  'text-diff': () => import('@/tools/text-diff/module'),
+  'case-converter': () => import('@/tools/case-converter/module'),
+  'random-string-generator': () => import('@/tools/random-string-generator/module'),
+  'slug-generator': () => import('@/tools/slug-generator/module'),
+  'markdown-preview': () => import('@/tools/markdown-preview/module'),
+  'css-formatter': () => import('@/tools/css-formatter/module'),
+  'js-formatter': () => import('@/tools/js-formatter/module'),
+  'html-formatter': () => import('@/tools/html-formatter/module'),
 }
 
 export async function loadToolModule(slug: string) {
@@ -8,4 +46,3 @@ export async function loadToolModule(slug: string) {
   if (!loader) return null
   return loader()
 }
-

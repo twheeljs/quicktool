@@ -3,8 +3,8 @@ import { Base64Decode as ToolClient } from './tool-client'
 
 export function getMetadata(): ToolMeta {
   return {
-    slug: 'base64-decode',
-    name: 'Base64 Decode',
+    slug: 'base64-decoder',
+    name: 'Base64 Decoder',
     description: 'Decode Base64 strings into human‑readable text safely in your browser',
     category: 'text',
     keywords: ['base64', 'decode', 'decoder', 'text', 'binary to text']
