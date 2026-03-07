@@ -44,11 +44,42 @@ Modern tool-page UX spec (MUST implement in Tool UI)
   - Keyboard accessibility: focusable controls, aria-label for inputs, no hover-only affordances
 
 Content + SEO (MUST implement via Tool module sections)
-- Description: what it does + why it’s useful (2–4 sentences)
-- HowTo: 3–6 steps, concrete and tool-specific
-- Example: show a realistic sample input and expected output
-- FAQ: 2–4 Q&As that match real user confusion for this tool
-- Related: link to 2–4 existing tools (/tools/<slug>)
+
+Goal: avoid “thin content”. Generate rich, helpful, well-structured copy that can rank and also feels like a real product page.
+
+Minimum content density
+- Total across sections: ≥ 600 words (English) or ≥ 900 characters (Chinese), excluding code blocks
+- Use semantic structure inside sections: multiple paragraphs, at least 2 subheadings (h3), and at least 2 lists (ul/ol)
+- Use the primary keyword naturally in the first paragraph, and sprinkle 5–10 related terms across the page (no keyword stuffing)
+- Add 2–4 internal links to related tools using <a href="/tools/<slug>">…</a> where relevant (do not link to non-existent pages)
+
+Description (REQUIRED)
+- 2–3 short paragraphs explaining what it does, when to use it, and what users get
+- “Key features” bullet list (4–8 items)
+- “Common use cases” bullet list (3–6 items)
+- “Privacy & security” note (1 paragraph) aligned with actual behavior (e.g., runs locally in browser if true)
+
+HowTo (REQUIRED)
+- Step-by-step (5–8 steps) with concrete actions and expected results
+- Tips section: 3–5 practical tips
+- Troubleshooting section: 3–6 items with symptom → fix (use realistic error wording)
+
+Example (REQUIRED)
+- Provide at least 2 examples:
+  - Each example includes Input and Output code blocks
+  - Each example has a short explanation of what changed and why
+- Prefer examples that match the tool’s UI and the “Sample” button
+
+FAQ (REQUIRED)
+- Provide 6–10 Q&As
+- Each answer: 2–4 sentences, specific and actionable
+- Must include at least:
+  - “Is this safe / does it run locally?”
+  - “Why is my output empty/incorrect?”
+  - One performance-related question (large input, slow UI)
+
+Related (REQUIRED)
+- Link to 3–5 existing tools (/tools/<slug>) and add 1 short line per link explaining why it’s related
 
 Metadata rules
 - ToolMeta.slug must equal folder name <slug>
