@@ -2,4 +2,4 @@
 /.next
 
 # Conversation logs
-log/*conversation.md
+/docs/*conversation.md
