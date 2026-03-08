@@ -1,6 +1,7 @@
 "use client"
 import { useMemo, useState } from 'react'
 import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 
@@ -38,10 +39,10 @@ export function RandomStringGenerator() {
           <label className="text-sm block">Length</label>
           <Input type="number" min={1} max={512} value={length} onChange={e => setLength(Math.max(1, Math.min(512, Number(e.target.value)||0)))} />
         </div>
-        <label className="flex items-center gap-2"><input type="checkbox" checked={useUpper} onChange={e => setUseUpper(e.target.checked)} /> Upper</label>
-        <label className="flex items-center gap-2"><input type="checkbox" checked={useLower} onChange={e => setUseLower(e.target.checked)} /> Lower</label>
-        <label className="flex items-center gap-2"><input type="checkbox" checked={useDigits} onChange={e => setUseDigits(e.target.checked)} /> Digits</label>
-        <label className="flex items-center gap-2"><input type="checkbox" checked={useSymbols} onChange={e => setUseSymbols(e.target.checked)} /> Symbols</label>
+        <label className="flex items-center gap-2"><Checkbox checked={useUpper} onChange={e => setUseUpper((e.target as HTMLInputElement).checked)} /> Upper</label>
+        <label className="flex items-center gap-2"><Checkbox checked={useLower} onChange={e => setUseLower((e.target as HTMLInputElement).checked)} /> Lower</label>
+        <label className="flex items-center gap-2"><Checkbox checked={useDigits} onChange={e => setUseDigits((e.target as HTMLInputElement).checked)} /> Digits</label>
+        <label className="flex items-center gap-2"><Checkbox checked={useSymbols} onChange={e => setUseSymbols((e.target as HTMLInputElement).checked)} /> Symbols</label>
       </div>
       <div className="flex gap-2 text-sm">
         <Button variant="outline" onClick={regen}>Generate</Button>
@@ -51,4 +52,3 @@ export function RandomStringGenerator() {
     </div>
   )
 }
-

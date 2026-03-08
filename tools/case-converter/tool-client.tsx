@@ -1,6 +1,7 @@
 "use client"
 import { useMemo, useRef, useEffect, useState } from 'react'
 import { Textarea } from '@/components/ui/textarea'
+import { Select } from '@/components/ui/select'
 
 const LS_KEY = 'toolhub:case-converter:input'
 
@@ -39,15 +40,20 @@ export function CaseConverter() {
     <div className="space-y-3">
       <div className="flex items-center gap-2 text-sm">
         <label className="text-sm">Mode</label>
-        <select className="border rounded px-2 py-1" value={mode} onChange={e => setMode(e.target.value as any)} aria-label="Case mode">
-          <option value="upper">UPPERCASE</option>
-          <option value="lower">lowercase</option>
-          <option value="title">Title Case</option>
-          <option value="snake">snake_case</option>
-          <option value="kebab">kebab-case</option>
-          <option value="camel">camelCase</option>
-          <option value="pascal">PascalCase</option>
-        </select>
+        <Select
+          aria-label="Case mode"
+          value={mode}
+          onValueChange={(v) => setMode(v as any)}
+          options={[
+            { value: 'upper', label: 'UPPERCASE' },
+            { value: 'lower', label: 'lowercase' },
+            { value: 'title', label: 'Title Case' },
+            { value: 'snake', label: 'snake_case' },
+            { value: 'kebab', label: 'kebab-case' },
+            { value: 'camel', label: 'camelCase' },
+            { value: 'pascal', label: 'PascalCase' },
+          ]}
+        />
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Textarea className="min-h-[160px]" value={input} onChange={e => setInput(e.target.value)} aria-label="Text input" />

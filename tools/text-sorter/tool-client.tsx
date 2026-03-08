@@ -1,6 +1,7 @@
 "use client"
 import { useMemo, useRef, useEffect, useState } from 'react'
 import { Textarea } from '@/components/ui/textarea'
+import { Checkbox } from '@/components/ui/checkbox'
 
 const LS_KEY='toolhub:text-sorter:input'
 
@@ -22,9 +23,9 @@ export function TextSorter(){
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-3 text-sm">
-        <label className="flex items-center gap-1"><input type="checkbox" checked={desc} onChange={e=>setDesc(e.target.checked)} /> Desc</label>
-        <label className="flex items-center gap-1"><input type="checkbox" checked={unique} onChange={e=>setUnique(e.target.checked)} /> Unique</label>
-        <label className="flex items-center gap-1"><input type="checkbox" checked={ci} onChange={e=>setCi(e.target.checked)} /> Case‑insensitive</label>
+        <label className="flex items-center gap-1"><Checkbox checked={desc} onChange={e=>setDesc((e.target as HTMLInputElement).checked)} /> Desc</label>
+        <label className="flex items-center gap-1"><Checkbox checked={unique} onChange={e=>setUnique((e.target as HTMLInputElement).checked)} /> Unique</label>
+        <label className="flex items-center gap-1"><Checkbox checked={ci} onChange={e=>setCi((e.target as HTMLInputElement).checked)} /> Case‑insensitive</label>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Textarea className="min-h-[200px] font-mono" value={input} onChange={e=>setInput(e.target.value)} aria-label="Lines input" />
@@ -33,4 +34,3 @@ export function TextSorter(){
     </div>
   )
 }
-

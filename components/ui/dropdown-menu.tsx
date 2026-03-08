@@ -12,7 +12,7 @@ const DropdownMenuContent = React.forwardRef<HTMLDivElement, React.ComponentProp
     <DropdownMenuPrimitive.Content
       ref={ref}
       sideOffset={sideOffset}
-      className={cn('z-50 min-w-[180px] overflow-hidden rounded-md border bg-white p-1 text-gray-900 shadow-md dark:bg-gray-950 dark:text-gray-100 dark:border-gray-800', className)}
+      className={cn('z-50 min-w-[180px] overflow-hidden rounded-md border border-gray-200 bg-white p-1 text-gray-900 shadow-md dark:bg-gray-950 dark:text-gray-100 dark:border-gray-800', className)}
       {...props}
     />
   )

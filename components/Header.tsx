@@ -70,7 +70,7 @@ export default function Header() {
   }, [query])
 
   return (
-    <header className="border-b dark:border-gray-800 sticky top-0 z-40 bg-white/80 dark:bg-gray-950/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 supports-[backdrop-filter]:dark:bg-gray-950/60">
+    <header className="border-b border-gray-200 dark:border-gray-800 sticky top-0 z-40 bg-white/80 dark:bg-gray-950/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 supports-[backdrop-filter]:dark:bg-gray-950/60">
       <div className="container py-3 flex items-center gap-4">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
@@ -178,7 +178,7 @@ export default function Header() {
             className="md:w-80"
           />
           {results.length > 0 && (
-            <div className="absolute mt-1 w-full md:w-80 bg-white dark:bg-gray-950 border dark:border-gray-800 rounded shadow-sm divide-y dark:divide-gray-800">
+            <div className="absolute mt-1 w-full md:w-80 bg-white dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded shadow-sm divide-y dark:divide-gray-800">
               {results.map(r => (
                 <Link key={r.slug} href={`/tools/${r.slug}`} className="block px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-900">
                   <div className="text-sm font-medium">{r.name}</div>
