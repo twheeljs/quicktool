@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet'
 import { Badge } from '@/components/ui/badge'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 
 function useCatalog() {
   return useMemo(() => {
@@ -35,6 +35,7 @@ export default function Header() {
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
   })
   const pathname = usePathname()
+  const router = useRouter()
 
   useEffect(() => {
     if (typeof document === 'undefined') return
@@ -69,6 +70,19 @@ export default function Header() {
     ).slice(0, 8)
   }, [query])
 
+  // Clear search UI when route changes
+  useEffect(() => {
+    setQuery('')
+    setOpen(false)
+  }, [pathname])
+
+  const selectResult = (slug: string) => {
+    router.push(`/tools/${slug}`)
+    setQuery('')
+    inputRef.current?.blur()
+    setOpen(false)
+  }
+
   return (
     <header className="border-b border-gray-200 dark:border-gray-800 sticky top-0 z-40 bg-white/80 dark:bg-gray-950/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 supports-[backdrop-filter]:dark:bg-gray-950/60">
       <div className="container py-3 flex items-center gap-4">
@@ -91,10 +105,10 @@ export default function Header() {
                 aria-label="Search tools"
               />
               {results.length > 0 && (
-                <ul className="mt-2 border dark:border-gray-800 rounded divide-y dark:divide-gray-800">
+                <ul className="mt-2 border dark:border-gray-800 rounded divide-y dark:divide-gray-800 max-h-80 overflow-auto">
                   {results.map(r => (
                     <li key={r.slug}>
-                      <Link onClick={() => setOpen(false)} href={`/tools/${r.slug}`} className="block px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-900">
+                      <Link onClick={(e) => { e.preventDefault(); selectResult(r.slug) }} href={`/tools/${r.slug}`} className="block px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-900">
                         {r.name}
                       </Link>
                     </li>
@@ -176,11 +190,21 @@ export default function Header() {
             placeholder="Search tools… (⌘K)"
             aria-autocomplete="list"
             className="md:w-80"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && results.length > 0) {
+                e.preventDefault()
+                selectResult(results[0].slug)
+              }
+              if (e.key === 'Escape') {
+                setQuery('')
+                inputRef.current?.blur()
+              }
+            }}
           />
-          {results.length > 0 && (
+          {!open && results.length > 0 && (
             <div className="absolute mt-1 w-full md:w-80 bg-white dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded shadow-sm divide-y dark:divide-gray-800">
               {results.map(r => (
-                <Link key={r.slug} href={`/tools/${r.slug}`} className="block px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-900">
+                <Link key={r.slug} href={`/tools/${r.slug}`} onClick={(e) => { e.preventDefault(); selectResult(r.slug) }} className="block px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-900">
                   <div className="text-sm font-medium">{r.name}</div>
                   <div className="text-[11px] text-gray-600 dark:text-gray-400 line-clamp-1">{r.description}</div>
                 </Link>
