@@ -41,7 +41,7 @@ export default function ToolDirectory() {
           <Input
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="Search 100+ tools by name, keyword, or category…"
+            placeholder="Search 40+ tools by name, keyword, or category…"
             aria-label="Search tools"
           />
         </div>

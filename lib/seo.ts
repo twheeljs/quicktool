@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import type { ToolMeta } from './tools/types'
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+
 export function toolMetadata(meta: ToolMeta): Metadata {
   const title = `${meta.name} – ToolHub`
   const description = meta.description
-  const url = `https://toolhub.example.com/tools/${meta.slug}`
+  const url = `${siteUrl}/tools/${meta.slug}`
   return {
     title,
     description,
@@ -18,10 +20,9 @@ export function toolMetadata(meta: ToolMeta): Metadata {
       type: 'website'
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title,
       description
     }
   }
 }
-

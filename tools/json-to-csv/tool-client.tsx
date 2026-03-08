@@ -8,12 +8,19 @@ const LS_KEY = 'toolhub:json-to-csv:input'
 
 function toCsv(arr: any[]): string {
   if (!Array.isArray(arr) || arr.length === 0) return ''
-  const cols = Array.from(arr.reduce((s, o) => { Object.keys(o||{}).forEach(k => s.add(k)); return s }, new Set<string>()))
-  const esc = (v:any) => {
+  const cols: string[] = Array.from(
+    arr.reduce((s, o) => { Object.keys(o||{}).forEach(k => s.add(k)); return s }, new Set<string>())
+  )
+  const esc = (v: unknown) => {
     const s = v==null ? '' : String(v)
     return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s
   }
-  const lines = [cols.join(',')].concat(arr.map(o => cols.map(c => esc(o?.[c])).join(',')))
+  const lines = [cols.join(',')].concat(
+    arr.map((o) => {
+      const rec = (o ?? {}) as Record<string, unknown>
+      return cols.map((c) => esc(rec[c])).join(',')
+    })
+  )
   return lines.join('\n')
 }
 
@@ -37,4 +44,3 @@ export function JsonToCsv(){
     </div>
   )
 }
-

@@ -12,7 +12,7 @@ export default function HomePage() {
           All‑in‑One <span className="bg-gradient-to-r from-indigo-500 to-violet-500 bg-clip-text text-transparent">Developer Tools</span>
         </h1>
         <p className="mt-3 text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-          Search, transform, and validate data with 100+ fast and privacy‑friendly utilities — JSON, text, and developer helpers built for focus and speed.
+          Search, transform, and validate data with 40+ fast and privacy‑friendly utilities — JSON, text, and developer helpers built for focus and speed.
         </p>
         <div className="mt-4 text-xs text-gray-600 dark:text-gray-400">Runs locally in your browser where possible. No sign‑up.</div>
         <div className="mt-4 flex items-center justify-center gap-3 text-sm">

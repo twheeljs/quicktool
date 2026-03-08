@@ -5,7 +5,16 @@ import { Card, CardContent } from '@/components/ui/card'
 
 const LS_KEY = 'toolhub:markdown-preview:input'
 
-function escapeHtml(s: string) { return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c as keyof any] as string)) }
+function escapeHtml(s: string) {
+  const map: Record<'&'|'<'|'>'|'"'|'\'', string> = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    '\'': '&#39;'
+  }
+  return s.replace(/[&<>"']/g, (c) => map[c as keyof typeof map])
+}
 
 function renderMd(md: string) {
   const esc = escapeHtml(md)
@@ -51,4 +60,3 @@ export function MarkdownPreview() {
     </div>
   )
 }
-

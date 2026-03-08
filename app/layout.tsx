@@ -3,10 +3,36 @@ import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+
 export const metadata: Metadata = {
-  title: 'ToolHub',
-  description: 'A collection of developer tools',
-  metadataBase: new URL('https://toolhub.example.com'),
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'ToolHub',
+    template: '%s – ToolHub',
+  },
+  description: 'Free, fast, privacy-friendly developer utilities (formatters, converters, generators) in one place.',
+  applicationName: 'ToolHub',
+  generator: 'Next.js',
+  keywords: ['developer tools','formatters','converters','generators','JSON','CSV','Base64','UUID','Regex','Diff','Minify'],
+  openGraph: {
+    type: 'website',
+    siteName: 'ToolHub',
+    title: 'ToolHub',
+    description: 'Free, fast, privacy-friendly developer utilities in one place.',
+    url: siteUrl,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ToolHub',
+    description: 'Free, fast, privacy-friendly developer utilities in one place.',
+  },
+  alternates: {
+    canonical: siteUrl,
+  },
+  icons: {
+    icon: '/icon.svg',
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

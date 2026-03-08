@@ -5,7 +5,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent } from '@/components/ui/card'
 
 const LS_KEY = 'toolhub:text-to-binary:input'
-const toBin = (s:string)=> new TextEncoder().encode(s).map(b=>b.toString(2).padStart(8,'0')).join(' ')
+const toBin = (s:string)=> Array.from(new TextEncoder().encode(s)).map((b)=>b.toString(2).padStart(8,'0')).join(' ')
 
 export function TextToBinary(){
   const [input, setInput] = useState('ABC')
@@ -26,4 +26,3 @@ export function TextToBinary(){
     </div>
   )
 }
-
