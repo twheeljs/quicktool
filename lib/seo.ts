@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import type { ToolMeta } from './tools/types'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://quicktool.dev'
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 
 export function toolMetadata(meta: ToolMeta): Metadata {
   const title = `${meta.name} – QuickTool`

@@ -1,15 +1,17 @@
 import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 
 import type { Metadata } from 'next'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://quicktool.dev'
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'QuickTool',
+    default: 'QuickTool - Fast Online Tools for Productivity',
     template: '%s – QuickTool',
   },
   description: 'QuickTool is a fast and simple online toolbox for developers and creators. Lightweight tools that work instantly in your browser.',
@@ -49,6 +51,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main" className="container py-6">{children}</main>
         <Footer />
+        {/* Vercel Analytics */}
+        <Analytics />
+        {/* Vercel Speed Insights */}
+        <SpeedInsights />
       </body>
     </html>
   )
