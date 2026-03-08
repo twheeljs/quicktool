@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service • QuickTool',
+  title: 'Terms of Service',
   description: 'Read the terms and conditions for using QuickTool.',
+  alternates: { canonical: '/terms' },
 }
 
 export default function TermsPage() {

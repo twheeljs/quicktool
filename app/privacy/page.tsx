@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy • QuickTool',
+  title: 'Privacy Policy',
   description: 'Learn how QuickTool handles your data and privacy.',
+  alternates: { canonical: '/privacy' },
 }
 
 export default function PrivacyPage() {

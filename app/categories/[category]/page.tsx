@@ -1,5 +1,7 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import { tools } from '@/lib/tools/registry'
+import { categoryMetadata } from '@/lib/seo'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
 export default function CategoryPage({ params }: { params: { category: string } }) {
@@ -34,4 +36,9 @@ export default function CategoryPage({ params }: { params: { category: string } 
       </div>
     </div>
   )
+}
+
+export async function generateMetadata({ params }: { params: { category: string } }): Promise<Metadata> {
+  const category = params.category
+  return categoryMetadata(category)
 }

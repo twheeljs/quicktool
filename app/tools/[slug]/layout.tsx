@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { loadToolModule } from '@/lib/tools/loaders'
 import { getToolBySlug } from '@/lib/tools/registry'
-import { toolMetadata } from '@/lib/seo'
+import { toolMetadata, siteUrl } from '@/lib/seo'
 import { ToolSection } from '@/components/ToolSection'
 
 type Props = { children: React.ReactNode; params: { slug: string } }
@@ -27,6 +27,21 @@ export default async function ToolSegmentLayout({ children, params }: Props) {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'SoftwareApplication',
+            name: meta.name,
+            applicationCategory: 'DeveloperApplication',
+            operatingSystem: 'Web',
+            description: meta.description,
+            url: `${siteUrl}/tools/${meta.slug}`,
+            offers: { '@type': 'Offer', price: '0' },
+          }),
+        }}
+      />
       <div>
         <nav className="text-xs text-gray-600 dark:text-gray-400 mb-2" aria-label="Breadcrumbs">
           <ol className="flex items-center gap-1 flex-wrap">

@@ -4,7 +4,7 @@ import Footer from '@/components/Footer'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 
@@ -18,6 +18,17 @@ export const metadata: Metadata = {
   applicationName: 'QuickTool',
   generator: 'Next.js',
   keywords: ['developer tools','formatters','converters','generators','JSON','CSV','Base64','UUID','Regex','Diff','Minify'],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-snippet': -1,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+    },
+  },
   openGraph: {
     type: 'website',
     siteName: 'QuickTool',
@@ -36,6 +47,13 @@ export const metadata: Metadata = {
   icons: {
     icon: '/icon.svg',
   },
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0b0d' },
+  ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

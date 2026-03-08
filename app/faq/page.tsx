@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'FAQ • QuickTool',
+  title: 'FAQ',
   description: 'Common questions about QuickTool and how it works.',
+  alternates: { canonical: '/faq' },
 }
 
 export default function FAQPage() {
