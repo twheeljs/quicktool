@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 export default function Footer() {
   return (
-    <footer className="mt-12 border-t">
+    <footer className="mt-12 border-t dark:border-gray-800">
       <div className="container py-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
         <div>
           <div className="font-semibold mb-3">Product</div>
@@ -21,9 +21,9 @@ export default function Footer() {
         </div>
         <div>
           <div className="font-semibold mb-3">Legal</div>
-          <ul className="space-y-2 text-gray-600">
-            <li><span>Privacy</span></li>
-            <li><span>Terms</span></li>
+          <ul className="space-y-2 text-gray-600 dark:text-gray-400">
+            <li><Link className="hover:underline" href="/privacy">Privacy</Link></li>
+            <li><Link className="hover:underline" href="/terms">Terms</Link></li>
           </ul>
         </div>
         <div>
@@ -34,8 +34,8 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t">
-        <div className="container py-4 text-xs text-gray-600 flex items-center justify-between">
+      <div className="border-t dark:border-gray-800">
+        <div className="container py-4 text-xs text-gray-600 dark:text-gray-400 flex items-center justify-between">
           <div>© {new Date().getFullYear()} ToolHub</div>
           <a href="https://github.com/twheeljs/toolhub/issues" target="_blank" rel="noreferrer" className="hover:underline">Report an issue</a>
         </div>
@@ -43,4 +43,3 @@ export default function Footer() {
     </footer>
   )
 }
-

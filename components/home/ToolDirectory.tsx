@@ -76,13 +76,13 @@ export default function ToolDirectory() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {visible.map(tool => (
           <Link key={tool.slug} href={`/tools/${tool.slug}`}>
-            <Card className="hover:shadow-sm h-full">
+            <Card className="hover:shadow-sm h-full bg-white dark:bg-gray-950 border-gray-200 dark:border-gray-800">
               <CardHeader>
-                <CardTitle>{tool.name}</CardTitle>
-                <CardDescription>{tool.description}</CardDescription>
+                <CardTitle className="text-gray-900 dark:text-gray-100">{tool.name}</CardTitle>
+                <CardDescription className="text-gray-600 dark:text-gray-400">{tool.description}</CardDescription>
               </CardHeader>
               <CardContent>
-                <Badge>{tool.category}</Badge>
+                <Badge className="dark:bg-gray-800 dark:text-gray-300">{tool.category}</Badge>
               </CardContent>
             </Card>
           </Link>
@@ -97,4 +97,3 @@ export default function ToolDirectory() {
     </div>
   )
 }
-

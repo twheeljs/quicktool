@@ -12,7 +12,7 @@ const DropdownMenuContent = React.forwardRef<HTMLDivElement, React.ComponentProp
     <DropdownMenuPrimitive.Content
       ref={ref}
       sideOffset={sideOffset}
-      className={cn('z-50 min-w-[180px] overflow-hidden rounded-md border bg-white p-1 text-gray-900 shadow-md', className)}
+      className={cn('z-50 min-w-[180px] overflow-hidden rounded-md border bg-white p-1 text-gray-900 shadow-md dark:bg-gray-950 dark:text-gray-100 dark:border-gray-800', className)}
       {...props}
     />
   )
@@ -23,7 +23,7 @@ const DropdownMenuItem = React.forwardRef<HTMLDivElement, React.ComponentPropsWi
   ({ className, ...props }, ref) => (
     <DropdownMenuPrimitive.Item
       ref={ref}
-      className={cn('relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-gray-50', className)}
+      className={cn('relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-gray-50 dark:focus:bg-gray-900', className)}
       {...props}
     />
   )
@@ -32,7 +32,7 @@ DropdownMenuItem.displayName = DropdownMenuPrimitive.Item.displayName
 
 const DropdownMenuLabel = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Label>>(
   ({ className, ...props }, ref) => (
-    <DropdownMenuPrimitive.Label ref={ref} className={cn('px-2 py-1.5 text-xs font-semibold text-gray-600', className)} {...props} />
+    <DropdownMenuPrimitive.Label ref={ref} className={cn('px-2 py-1.5 text-xs font-semibold text-gray-600 dark:text-gray-400', className)} {...props} />
   )
 )
 DropdownMenuLabel.displayName = DropdownMenuPrimitive.Label.displayName

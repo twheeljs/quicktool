@@ -7,9 +7,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-gray-900 text-white hover:bg-gray-800',
-        outline: 'border border-gray-200 hover:bg-gray-50',
-        ghost: 'hover:bg-gray-50',
+        default: 'bg-gray-900 text-white hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-gray-200',
+        outline: 'border border-gray-200 hover:bg-gray-50 dark:border-gray-800 dark:hover:bg-gray-900',
+        ghost: 'hover:bg-gray-50 dark:hover:bg-gray-900',
       },
       size: {
         default: 'h-9 px-4 py-2',
@@ -37,4 +37,3 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({ className, va
 Button.displayName = 'Button'
 
 export { Button, buttonVariants }
-

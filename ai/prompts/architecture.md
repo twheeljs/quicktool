@@ -4,7 +4,7 @@ Project
 ToolHub — an online collection of developer and web tools.
 
 Goal
-Build a scalable tools platform that can support 100+ tools.
+Build a scalable, user-friendly tools platform that supports 100+ tools, follows current UX best practices, and provides SEO-rich content on key pages (especially the homepage).
 
 Tech Stack
 
@@ -23,10 +23,13 @@ Requirements
 - Optimized for SEO
 
 Modern UI/UX requirements (MUST)
-- Consistent navigation across all pages (home, category listing, tool detail)
-- Mobile-first responsive navigation (320px works well)
-- Accessible by default (keyboard navigation, focus ring, aria-labels where needed)
-- Clean information architecture: users can discover, open, and return to tools easily
+- Consistent, predictable navigation across all pages (home, category listing, tool detail)
+- Mobile-first responsive layouts; optimize for touch targets and one-handed reach
+- Accessibility by default: keyboard-only flows, visible focus, proper landmarks, aria-labels
+- Command palette search (⌘K/CTRL+K) or prominent search entry, with instant results
+- Clean IA: clear paths to discover tools, open them, and navigate back quickly
+- Performance: meet Core Web Vitals (LCP < 2.5s, CLS < 0.1, INP < 200ms)
+- Progressive enhancement: semantic HTML first, JS augments behavior
 
 Repository constraints (MUST respect)
 - Follow the existing tool module contract and routing:
@@ -72,26 +75,28 @@ Design spec details (MUST include in the answer)
 
 1) Global header / menu navigation
 - Desktop header blocks:
-  - Left: logo + primary nav (Categories dropdown + “All tools”)
-  - Center: search entry (Command-style search is preferred; can start as simple input)
-  - Right: secondary links (GitHub, Changelog/Docs if any) and utility actions (Theme toggle optional)
+  - Left: logo + primary nav (Categories dropdown + “All tools”) + breadcrumbs on detail pages
+  - Center: search entry or Command palette trigger (⌘K/CTRL+K) with typeahead
+  - Right: secondary links (GitHub, Docs/Changelog) and utility actions (Theme toggle optional)
 - Mobile navigation:
-  - Hamburger opens a Sheet/Drawer containing:
-    - Search input (first)
-    - Category list
-    - Secondary links
-  - Sticky header on scroll for fast back-and-forth between tools
+  - Hamburger opens a Drawer with: search (first), recent tools, category list, secondary links
+  - Sticky header on scroll; keep back navigation and search readily accessible
+- Accessibility & semantics:
+  - Provide a "Skip to content" link and use proper landmarks (`header`, `nav`, `main`, `footer`)
+  - Ensure menu and search are operable via keyboard with ARIA attributes
 - In-tool navigation (tool detail page):
-  - Optional right sidebar table-of-contents linking to sections:
-    - Start / Description / How to Use / Example / FAQ
+  - Optional right sidebar table-of-contents linking to sections: Start / Description / HowTo / Example / FAQ
   - Breadcrumbs: Home → Category → Tool
 
 2) Page content guidelines
-- Home:
-  - Hero (value prop + quick search)
-  - Category grid (clear labels, counts)
-  - Popular/Recent tools section
-  - Trust/Privacy strip (e.g., “Runs locally in your browser” where true)
+- Home (SEO-rich and user-friendly):
+  - H1 hero with clear value prop and supporting H2; quick search CTA
+  - Category grid with labels and counts; feature collections (e.g., “JSON essentials”)
+  - Popular/Recent tools section with internal links to tool pages
+  - Trust/Privacy strip (e.g., “Runs locally in your browser” where true), and short social proof (e.g., stars)
+  - Long-form SEO section (≥ 400–600 words) using semantic HTML with h2/h3, lists, and 2–4 internal links to categories and tools
+  - Optional FAQ snippet (3–5 Q&As) targeting common intents to enhance SERP
+  - Structured data (JSON-LD): BreadcrumbList and SiteNavigationElement where applicable
 - Category/listing:
   - Category intro copy (SEO + clarity)
   - Filter chips (category, keywords) and sort (popular/new)
@@ -117,7 +122,10 @@ Design spec details (MUST include in the answer)
   - Optional mini sitemap list (top categories + top tools)
 
 4) Definition of done
-- Navigation works on mobile and desktop
+- Navigation works on mobile and desktop; header is sticky and keyboard-accessible
+- Command palette or search is available with typeahead and keyboard shortcuts
+- Homepage contains rich, semantically structured content and internal links for SEO
 - Tool detail layout is consistent for all tools (shared chrome + sections)
-- Footer is consistent and present on all pages
+- Footer is consistent and present on all pages, with sitemap-style internal links
+- Core Web Vitals budgets met or exceeded
 - Design is implementable with Next.js + Tailwind + shadcn-ui, without new UI kits

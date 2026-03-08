@@ -8,7 +8,7 @@ function Separator({ className, orientation = 'horizontal', decorative = true, .
       decorative={decorative}
       orientation={orientation}
       className={cn(
-        'bg-gray-200',
+        'bg-gray-200 dark:bg-gray-800',
         orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px',
         className
       )}

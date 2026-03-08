@@ -11,10 +11,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;d&&document.documentElement.classList.add('dark');}catch(e){}`,
+          }}
+        />
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-white dark:bg-gray-900 border dark:border-gray-800 px-3 py-2 rounded">Skip to content</a>
         <Header />
-        <main className="container py-6">{children}</main>
+        <main id="main" className="container py-6">{children}</main>
         <Footer />
       </body>
     </html>

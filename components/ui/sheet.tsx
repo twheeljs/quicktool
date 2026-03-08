@@ -13,7 +13,7 @@ function SheetContent({ className, side = 'left', children, ...props }: React.Co
       <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/30" />
       <DialogPrimitive.Content
         className={cn(
-          'fixed z-50 gap-4 bg-white p-4 shadow-lg',
+          'fixed z-50 gap-4 bg-white p-4 shadow-lg dark:bg-gray-950',
           side === 'left' && 'inset-y-0 left-0 h-full w-80 border-r',
           side === 'right' && 'inset-y-0 right-0 h-full w-80 border-l',
           side === 'top' && 'inset-x-0 top-0 w-full border-b',
