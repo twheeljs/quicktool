@@ -1,6 +1,6 @@
 # Tools Registry
 
-This registry lists all tools planned for ToolHub.
+This registry lists all tools planned for QuickTool.
 
 Status values:
 

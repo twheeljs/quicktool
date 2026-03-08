@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service • ToolHub',
-  description: 'Read the terms and conditions for using ToolHub.',
+  title: 'Terms of Service • QuickTool',
+  description: 'Read the terms and conditions for using QuickTool.',
 }
 
 export default function TermsPage() {
@@ -13,19 +13,19 @@ export default function TermsPage() {
 
       <h2>1. Agreement to Terms</h2>
       <p>
-        By accessing or using ToolHub, you agree to be bound by these Terms. If you do not agree, do not use the service.
+        By accessing or using QuickTool, you agree to be bound by these Terms. If you do not agree, do not use the service.
       </p>
 
       <h2>2. Use of the Service</h2>
       <ul className="list-disc pl-6 space-y-1">
         <li>You are responsible for your use of the tools and the content you process.</li>
-        <li>Do not use ToolHub to violate laws, infringe intellectual property, or distribute harmful content.</li>
+        <li>Do not use QuickTool to violate laws, infringe intellectual property, or distribute harmful content.</li>
         <li>Avoid submitting sensitive or personal data unless you understand how a tool handles it (see Privacy Policy).</li>
       </ul>
 
       <h2>3. Intellectual Property</h2>
       <p>
-        ToolHub and its content (excluding user content) are protected by copyright and other laws. You may not copy,
+        QuickTool and its content (excluding user content) are protected by copyright and other laws. You may not copy,
         modify, or distribute any part of the service without permission.
       </p>
 
@@ -37,7 +37,7 @@ export default function TermsPage() {
 
       <h2>5. Limitation of Liability</h2>
       <p>
-        To the maximum extent permitted by law, ToolHub and its contributors will not be liable for any indirect,
+        To the maximum extent permitted by law, QuickTool and its contributors will not be liable for any indirect,
         incidental, special, consequential, or punitive damages, or any loss of data or profits arising from your use of the service.
       </p>
 

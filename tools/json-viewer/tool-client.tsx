@@ -39,7 +39,7 @@ export function JsonViewer() {
   }, [input])
 
   const onClear = () => setInput('')
-  const onSample = () => setInput('{"name":"ToolHub","tools":[{"name":"JSON Viewer"}]}')
+  const onSample = () => setInput('{"name":"QuickTool","tools":[{"name":"JSON Viewer"}]}')
   const onCopy = async () => {
     try { await navigator.clipboard.writeText(pretty) } catch {}
   }

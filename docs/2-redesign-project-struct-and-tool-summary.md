@@ -1,4 +1,4 @@
-# ToolHub: Redesign Project Structure & Tool UX
+# QuickTool: Redesign Project Structure & Tool UX
 
 ## Goals
 - Modernize UI using shadcn-ui + Radix while preserving server/client boundaries.

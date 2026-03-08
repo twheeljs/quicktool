@@ -1,7 +1,7 @@
 You are a senior frontend engineer.
 
 Project
-ToolHub developer tools platform.
+QuickTool developer tools platform.
 
 Goal
 Design and implement a modern, production-quality developer tool page that feels on par with popular online tools (fast, polished, content-rich, and consistent across tools).

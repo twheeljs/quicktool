@@ -91,7 +91,7 @@ function Example() {
       <p>Input (Base64‑encoded JSON):</p>
       <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`eyJuYW1lIjoiVG9vbEh1YiIsInRvb2xzIjpbeyJuYW1lIjoiSlNPTiBWaWV3ZXIifV19`}</pre>
       <p>Output:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`{"name":"ToolHub","tools":[{"name":"JSON Viewer"}]}`}</pre>
+      <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`{"name":"QuickTool","tools":[{"name":"JSON Viewer"}]}`}</pre>
       <p className="text-sm text-gray-700">
         The decoded text is JSON. For formatting and validation, open it in <a className="underline" href="/tools/json-viewer">JSON Viewer</a>.
       </p>

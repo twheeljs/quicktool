@@ -15,7 +15,7 @@ export function JsonMinifier() {
 
   const output = useMemo(() => { try { setError(null); return JSON.stringify(JSON.parse(input)) } catch (e:any) { setError('Invalid JSON'); return '' } }, [input])
   const copy = async () => { try { await navigator.clipboard.writeText(output) } catch {} }
-  const sample = () => setInput('{\n  "name": "ToolHub",\n  "ok": true\n}')
+  const sample = () => setInput('{\n  "name": "QuickTool",\n  "ok": true\n}')
   const clear = () => setInput('')
 
   return (

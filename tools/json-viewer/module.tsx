@@ -92,10 +92,10 @@ function Example() {
     <div className="space-y-4">
       <h3 className="text-base font-semibold">Example 1: Minified → Formatted</h3>
       <p>Input:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`{"name":"ToolHub","tools":[{"name":"JSON Viewer"}]}`}</pre>
+      <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`{"name":"QuickTool","tools":[{"name":"JSON Viewer"}]}`}</pre>
       <p>Output:</p>
       <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`{
-  "name": "ToolHub",
+  "name": "QuickTool",
   "tools": [
     {
       "name": "JSON Viewer"

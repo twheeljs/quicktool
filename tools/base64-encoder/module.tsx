@@ -67,7 +67,7 @@ function Example() {
       <div>
         <h3 className="text-base font-semibold">Example 1: Simple text</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`Hello ToolHub`}</pre>
+        <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`Hello QuickTool`}</pre>
         <p>Output:</p>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`SGVsbG8gVG9vbEh1Yg==`}</pre>
         <p className="text-sm text-gray-700">Plain ASCII text becomes Base64.</p>

@@ -16,7 +16,7 @@ function slugify(s: string) {
 }
 
 export function SlugGenerator() {
-  const [input, setInput] = useState('Hello world from ToolHub!')
+  const [input, setInput] = useState('Hello world from QuickTool!')
   const saveTimer = useRef<number | null>(null)
   useEffect(() => { try { const v = localStorage.getItem(LS_KEY); if (v) setInput(v) } catch {} }, [])
   useEffect(() => {

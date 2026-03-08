@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Changelog • ToolHub',
-  description: 'Notable changes and updates to ToolHub.',
+  title: 'Changelog • QuickTool',
+  description: 'Notable changes and updates to QuickTool.',
 }
 
 const entries = [

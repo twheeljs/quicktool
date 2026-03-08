@@ -1,4 +1,4 @@
-# ToolHub Session Summary — UX, Dark Mode, and Review Workflow
+# QuickTool Session Summary — UX, Dark Mode, and Review Workflow
 
 ## Goals
 - Add a tool review prompt to enforce `ai/prompts/tool-generator.md` and wire validation into workflows.

@@ -38,7 +38,7 @@ function HowTo() { return (
 function Example() { return (
   <div>
     <h3 className="text-base font-semibold">Example</h3>
-    <p>“hello\nworld” vs “hello\nToolHub” → + ToolHub, − world.</p>
+    <p>“hello\nworld” vs “hello\nToolHub” → + QuickTool, − world.</p>
   </div>
 ) }
 

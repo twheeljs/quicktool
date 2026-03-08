@@ -1,15 +1,15 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'FAQ • ToolHub',
-  description: 'Common questions about ToolHub and how it works.',
+  title: 'FAQ • QuickTool',
+  description: 'Common questions about QuickTool and how it works.',
 }
 
 export default function FAQPage() {
   return (
     <div className="prose prose-sm prose-gray dark:prose-invert">
       <h1>Frequently Asked Questions</h1>
-      <h2>1. Does ToolHub send my data to a server?</h2>
+      <h2>1. Does QuickTool send my data to a server?</h2>
       <p>
         Most tools run entirely in your browser. If a feature needs a network request, we make that clear in the tool&rsquo;s description.
       </p>

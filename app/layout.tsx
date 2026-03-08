@@ -1,31 +1,32 @@
-import type { Metadata } from 'next'
 import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+import type { Metadata } from 'next'
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://quicktool.dev'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'ToolHub',
-    template: '%s – ToolHub',
+    default: 'QuickTool',
+    template: '%s – QuickTool',
   },
-  description: 'Free, fast, privacy-friendly developer utilities (formatters, converters, generators) in one place.',
-  applicationName: 'ToolHub',
+  description: 'QuickTool is a fast and simple online toolbox for developers and creators. Lightweight tools that work instantly in your browser.',
+  applicationName: 'QuickTool',
   generator: 'Next.js',
   keywords: ['developer tools','formatters','converters','generators','JSON','CSV','Base64','UUID','Regex','Diff','Minify'],
   openGraph: {
     type: 'website',
-    siteName: 'ToolHub',
-    title: 'ToolHub',
-    description: 'Free, fast, privacy-friendly developer utilities in one place.',
+    siteName: 'QuickTool',
+    title: 'QuickTool',
+    description: 'Fast online tools for developers. Lightweight and instant in the browser.',
     url: siteUrl,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ToolHub',
-    description: 'Free, fast, privacy-friendly developer utilities in one place.',
+    title: 'QuickTool',
+    description: 'Fast online tools for developers. Lightweight and instant in the browser.',
   },
   alternates: {
     canonical: siteUrl,

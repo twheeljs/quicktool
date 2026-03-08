@@ -14,7 +14,7 @@ export default function ReportIssuePage() {
 
   const mailtoHref = useMemo(() => {
     const q = new URLSearchParams({
-      subject: subject || 'ToolHub feedback',
+      subject: subject || 'QuickTool feedback',
       body: [details, url ? `\n\nPage URL: ${url}` : ''].join(''),
     })
     return `mailto:${SUPPORT_EMAIL}?${q.toString()}`

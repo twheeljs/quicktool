@@ -1,4 +1,4 @@
-# Conversation Summary Prompt (ToolHub)
+# Conversation Summary Prompt (QuickTool)
 
 You are a senior engineer and technical writer. Summarize the conversation log into a short, actionable summary that matches what actually happened.
 

@@ -21,7 +21,7 @@ function validate(schema:any, data:any): string[] {
 
 export function JsonSchemaValidator(){
   const [schema, setSchema] = useState('{"type":"object","required":["name"]}')
-  const [data, setData] = useState('{"name":"ToolHub"}')
+  const [data, setData] = useState('{"name":"QuickTool"}')
   const save = useRef<number|null>(null)
   useEffect(()=>{ try{ const s=localStorage.getItem(LS_S); const d=localStorage.getItem(LS_D); if(s) setSchema(s); if(d) setData(d) }catch{} },[])
   useEffect(()=>{ if(save.current) window.clearTimeout(save.current); save.current=window.setTimeout(()=>{ try{localStorage.setItem(LS_S, schema); localStorage.setItem(LS_D, data) }catch{} }, 300); return ()=>{ if(save.current) window.clearTimeout(save.current) } },[schema,data])

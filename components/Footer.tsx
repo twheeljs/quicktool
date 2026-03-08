@@ -42,7 +42,7 @@ export default function Footer() {
       </div>
       <div className="border-t dark:border-gray-800">
         <div className="container py-4 text-xs text-gray-600 dark:text-gray-400 flex items-center justify-between">
-          <div>© {new Date().getFullYear()} ToolHub</div>
+          <div>© {new Date().getFullYear()} QuickTool</div>
           <Link href="/report-issue" className="text-gray-700 hover:text-gray-900 underline-offset-4 hover:underline dark:text-gray-300 dark:hover:text-gray-100 transition-colors">Report an issue</Link>
         </div>
       </div>

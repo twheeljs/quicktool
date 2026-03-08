@@ -29,7 +29,7 @@ export function JsonFormatter() {
   }, [input])
 
   const onClear = () => setInput('')
-  const onSample = () => setInput('{"name":"ToolHub","ok":true}')
+  const onSample = () => setInput('{"name":"QuickTool","ok":true}')
   const onCopy = async () => { try { await navigator.clipboard.writeText(output) } catch {} }
 
   return (

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy • ToolHub',
-  description: 'Learn how ToolHub handles your data and privacy.',
+  title: 'Privacy Policy • QuickTool',
+  description: 'Learn how QuickTool handles your data and privacy.',
 }
 
 export default function PrivacyPage() {
@@ -11,14 +11,14 @@ export default function PrivacyPage() {
       <h1>Privacy Policy</h1>
       <p>Last updated: {new Date('3/8/2026').toLocaleDateString()}</p>
       <p>
-        ToolHub prioritizes privacy and keeps processing on your device whenever possible. Unless a tool clearly states
+        QuickTool prioritizes privacy and keeps processing on your device whenever possible. Unless a tool clearly states
         a need to call an API, your inputs never leave your browser.
       </p>
 
       <h2>Data Processing</h2>
       <ul className="list-disc pl-6 space-y-1">
         <li>Local‑only by default: most tools run entirely in your browser.</li>
-        <li>Ephemeral requests: if a tool must contact a service (e.g., to fetch schemas), requests are transient and not stored by ToolHub.</li>
+        <li>Ephemeral requests: if a tool must contact a service (e.g., to fetch schemas), requests are transient and not stored by QuickTool.</li>
       </ul>
 
       <h2>Storage & Cookies</h2>
@@ -36,13 +36,13 @@ export default function PrivacyPage() {
 
       <h2>Third‑Party Links</h2>
       <p>
-        ToolHub may link to third‑party websites. We are not responsible for their content or privacy practices.
+        QuickTool may link to third‑party websites. We are not responsible for their content or privacy practices.
         Review their policies before providing any information.
       </p>
 
       <h2>Children&rsquo;s Privacy</h2>
       <p>
-        ToolHub is not directed to children under the age of 13 and we do not knowingly collect personal information from children.
+        QuickTool is not directed to children under the age of 13 and we do not knowingly collect personal information from children.
       </p>
 
       <h2>Changes to This Policy</h2>

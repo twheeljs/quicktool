@@ -150,10 +150,13 @@ export default function Header() {
             </div>
           </SheetContent>
         </Sheet>
-        <Link href="/" className="flex items-center gap-2 text-xl font-semibold" aria-label="ToolHub home">
-          <img src="/icon.svg" alt="ToolHub logo" width={28} height={28} className="rounded" />
-          <span>ToolHub</span>
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-2 text-xl font-semibold" aria-label="QuickTool home">
+            <img src="/icon.svg" alt="QuickTool logo" width={28} height={28} className="rounded" />
+            <span>QuickTool</span>
+          </Link>
+          <span className="hidden md:block text-xs text-gray-600 dark:text-gray-400">All In One</span>
+        </div>
 
         <nav className="hidden md:flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
           <DropdownMenu>

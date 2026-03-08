@@ -1,8 +1,8 @@
 # AI Context
 
-Project: ToolHub
+Project: QuickTool
 
-ToolHub is an online platform that provides developer tools.
+QuickTool is an online platform that provides developer tools.
 
 The goal is to support 100+ tools.
 

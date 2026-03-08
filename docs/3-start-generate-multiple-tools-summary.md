@@ -1,4 +1,4 @@
-# Title: ToolHub: Bulk Tool Generation, Slug Alignment, and  
+# Title: QuickTool: Bulk Tool Generation, Slug Alignment, and  
 
   Content Sections Completed
 

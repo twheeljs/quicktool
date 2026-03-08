@@ -1,4 +1,4 @@
-# Title: ToolHub init project structure — conversation summary
+# Title: QuickTool init project structure — conversation summary
 
 ## Goals
 

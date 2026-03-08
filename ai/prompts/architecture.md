@@ -1,7 +1,7 @@
 You are a senior software architect.
 
 Project
-ToolHub — an online collection of developer and web tools.
+QuickTool — an online collection of developer and web tools.
 
 Goal
 Build a scalable, user-friendly tools platform that supports 100+ tools, follows current UX best practices, and provides SEO-rich content on key pages (especially the homepage).

@@ -1,6 +1,6 @@
-# ToolHub
+# QuickTool
 
-ToolHub is a collection of fast and simple online developer tools.
+QuickTool is a collection of fast and simple online developer tools.
 
 The goal is to build a scalable platform that can support 100+ tools such as:
 

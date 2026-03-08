@@ -13,7 +13,7 @@ function toCamel(s: string) { const ws = words(s).map(w => w.toLowerCase()); ret
 function toPascal(s: string) { return words(s).map(w => w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()).join('') }
 
 export function CaseConverter() {
-  const [input, setInput] = useState('Hello world from ToolHub')
+  const [input, setInput] = useState('Hello world from QuickTool')
   const [mode, setMode] = useState<'upper'|'lower'|'title'|'snake'|'kebab'|'camel'|'pascal'>('kebab')
   const saveTimer = useRef<number | null>(null)
 

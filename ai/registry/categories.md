@@ -1,6 +1,6 @@
 # Tool Categories
 
-This file defines the available tool categories for ToolHub.
+This file defines the available tool categories for QuickTool.
 
 Each category groups related tools and helps build navigation, SEO structure, and internal linking.
 
