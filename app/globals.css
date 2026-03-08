@@ -40,3 +40,5 @@ pre{
 .dark pre{
   @apply bg-gray-900 text-gray-200;
 }
+
+/* (Intentionally no global heading resets; use page-level typography) */

@@ -1,7 +1,7 @@
 "use client"
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { Menu, Sun, Moon, ChevronDown } from 'lucide-react'
+import { Menu, Sun, Moon, ChevronDown, Github } from 'lucide-react'
 import { tools } from '@/lib/tools/registry'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -183,7 +183,7 @@ export default function Header() {
           </Link>
         </nav>
 
-        <div className="ml-auto md:ml-6 relative flex-1 md:flex-none">
+        <div className="md:ml-6 relative flex-1 md:flex-none">
           <label className="sr-only" htmlFor="site-search">Search tools</label>
           <Input
             id="site-search"
@@ -216,8 +216,8 @@ export default function Header() {
           )}
         </div>
 
-        <div className="hidden md:flex items-center gap-3 text-sm">
-          <a href="https://github.com/twheeljs/toolhub" className="hover:underline" target="_blank" rel="noreferrer">GitHub</a>
+        <div className="hidden md:flex items-center gap-3 text-sm ml-auto">
+          <a href="https://github.com/twheeljs/toolhub" className="hover:underline" target="_blank" rel="noreferrer"><Github className="h-5 w-5" /></a>
           <Button
             variant="ghost"
             size="icon"
