@@ -5,8 +5,8 @@ You are a senior engineer and technical writer. Summarize the conversation log i
 ## Inputs
 
 - Conversation log path: {{CONVERSATION_LOG_PATH}}. if not provided, use the all conversation that we just had in the current session.
-- (Optional) Existing summary path to overwrite: {{SUMMARY_PATH}}. if not provided, create a new summary to docs/ directory. 
-- (Optional) Summary title: output to {{SUMMARY_PATH}}. if not provided, use the default title in kebab-case, derived from "Output Title + summary + YYYY-MM-DD" (e.g. "ux-dark-mode-and-review-workflow-summary-2026-03-08").
+- Existing summary path to overwrite: {{SUMMARY_PATH}}. if not provided, create a new summary doc to docs/ directory. 
+- Summary title: output to {{SUMMARY_PATH}}. if not provided, use the default title in kebab-case, derived from "Output Title + summary + YYYY-MM-DD" (e.g. "ux-dark-mode-and-review-workflow-summary-2026-03-08").
 
 ## Hard Requirements
 
