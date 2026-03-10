@@ -1,6 +1,7 @@
 "use client"
 import { useMemo, useRef, useEffect, useState } from 'react'
 import { Textarea } from '@/components/ui/textarea'
+import { Button } from '@/components/ui/button'
 import { Select } from '@/components/ui/select'
 
 const LS_KEY = 'toolhub:case-converter:input'
@@ -38,6 +39,11 @@ export function CaseConverter() {
 
   return (
     <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <Button variant="outline" onClick={async()=>{ try{ await navigator.clipboard.writeText(output || '') } catch{} }}>Copy Output</Button>
+        <Button variant="outline" onClick={()=>setInput('')}>Clear</Button>
+        <Button variant="outline" onClick={()=>setInput('Hello world from QuickTool')}>Sample</Button>
+      </div>
       <div className="flex items-center gap-2 text-sm">
         <label className="text-sm">Mode</label>
         <Select

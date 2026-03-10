@@ -14,16 +14,16 @@ Status values:
 
 | Tool                  | Slug                  | Status  |
 | --------------------- | --------------------- | ------- |
-| JSON Viewer           | json-viewer           | planned |
-| JSON Formatter        | json-formatter        | planned |
-| JSON Validator        | json-validator        | planned |
-| JSON Minifier         | json-minifier         | planned |
-| JSON to CSV           | json-to-csv           | planned |
-| CSV to JSON           | csv-to-json           | planned |
-| JSON to XML           | json-to-xml           | planned |
-| XML to JSON           | xml-to-json           | planned |
-| JSON Diff             | json-diff             | planned |
-| JSON Schema Validator | json-schema-validator | planned |
+| JSON Viewer           | json-viewer           | live    |
+| JSON Formatter        | json-formatter        | live    |
+| JSON Validator        | json-validator        | live    |
+| JSON Minifier         | json-minifier         | live    |
+| JSON to CSV           | json-to-csv           | live    |
+| CSV to JSON           | csv-to-json           | live    |
+| JSON to XML           | json-to-xml           | live    |
+| XML to JSON           | xml-to-json           | live    |
+| JSON Diff             | json-diff             | live    |
+| JSON Schema Validator | json-schema-validator | live    |
 
 ---
 
@@ -31,16 +31,16 @@ Status values:
 
 | Tool            | Slug            | Status  |
 | --------------- | --------------- | ------- |
-| Base64 Encoder  | base64-encoder  | planned |
-| Base64 Decoder  | base64-decoder  | planned |
-| URL Encoder     | url-encoder     | planned |
-| URL Decoder     | url-decoder     | planned |
-| HTML Encoder    | html-encoder    | planned |
-| HTML Decoder    | html-decoder    | planned |
-| Unicode Encoder | unicode-encoder | planned |
-| Unicode Decoder | unicode-decoder | planned |
-| Text to Binary  | text-to-binary  | planned |
-| Binary to Text  | binary-to-text  | planned |
+| Base64 Encoder  | base64-encoder  | live    |
+| Base64 Decoder  | base64-decoder  | live    |
+| URL Encoder     | url-encoder     | live    |
+| URL Decoder     | url-decoder     | live    |
+| HTML Encoder    | html-encoder    | live    |
+| HTML Decoder    | html-decoder    | live    |
+| Unicode Encoder | unicode-encoder | live    |
+| Unicode Decoder | unicode-decoder | live    |
+| Text to Binary  | text-to-binary  | live    |
+| Binary to Text  | binary-to-text  | live    |
 
 ---
 
@@ -48,16 +48,16 @@ Status values:
 
 | Tool                   | Slug                   | Status  |
 | ---------------------- | ---------------------- | ------- |
-| Word Counter           | word-counter           | planned |
-| Character Counter      | character-counter      | planned |
-| Case Converter         | case-converter         | planned |
-| Text Sorter            | text-sorter            | planned |
-| Duplicate Line Remover | remove-duplicate-lines | planned |
-| Whitespace Remover     | remove-whitespace      | planned |
-| Text Reverser          | reverse-text           | planned |
-| Line Break Remover     | remove-line-breaks     | planned |
-| Slug Generator         | slug-generator         | planned |
-| Random Text Generator  | random-text-generator  | planned |
+| Word Counter           | word-counter           | live    |
+| Character Counter      | character-counter      | live    |
+| Case Converter         | case-converter         | live    |
+| Text Sorter            | text-sorter            | live    |
+| Duplicate Line Remover | remove-duplicate-lines | live    |
+| Whitespace Remover     | remove-whitespace      | live    |
+| Text Reverser          | reverse-text           | live    |
+| Line Break Remover     | remove-line-breaks     | live    |
+| Slug Generator         | slug-generator         | live    |
+| Random Text Generator  | random-text-generator  | live    |
 
 ---
 
@@ -65,16 +65,19 @@ Status values:
 
 | Tool                      | Slug                    | Status  |
 | ------------------------- | ----------------------- | ------- |
-| UUID Generator            | uuid-generator          | planned |
-| Timestamp Converter       | timestamp-converter     | planned |
-| Password Generator        | password-generator      | planned |
+| UUID Generator            | uuid-generator          | live    |
+| Timestamp Converter       | timestamp-converter     | live    |
+| Password Generator        | password-generator      | live    |
 | Random Number Generator   | random-number-generator | planned |
-| JWT Decoder               | jwt-decoder             | planned |
+| JWT Decoder               | jwt-decoder             | live    |
 | JWT Encoder               | jwt-encoder             | planned |
-| Regex Tester              | regex-tester            | planned |
+| Regex Tester              | regex-tester            | live    |
 | Regex Generator           | regex-generator         | planned |
 | Cron Expression Generator | cron-generator          | planned |
 | Cron Parser               | cron-parser             | planned |
+| Text Diff                 | text-diff               | live    |
+| Random String Generator   | random-string-generator | live    |
+| Markdown Preview          | markdown-preview        | live    |
 
 ---
 
@@ -87,7 +90,9 @@ Status values:
 | URL Parser           | url-parser           | planned |
 | Query String Parser  | query-string-parser  | planned |
 | Query String Builder | query-string-builder | planned |
-| HTML Formatter       | html-formatter       | planned |
+| HTML Formatter       | html-formatter       | live    |
+| CSS Formatter        | css-formatter        | live    |
+| JS Formatter         | js-formatter         | live    |
 | HTML Minifier        | html-minifier        | planned |
 | CSS Minifier         | css-minifier         | planned |
 | JS Minifier          | js-minifier          | planned |

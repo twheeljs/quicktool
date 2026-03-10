@@ -7,6 +7,13 @@ export const metadata: Metadata = {
 }
 
 const entries = [
+  { date: '2026-03-10', items: [
+    'Added 20+ tools: URL/HTTP parsers, cron tools, minifiers (HTML/CSS/JS), color converters, bytes/base/temperature converters',
+    'Expanded category taxonomy: encoding, web, color, data; reassigned tools accordingly',
+    'Upgraded content sections (Description/HowTo/Example/FAQ/Related) and client UX toolbars + settings + persistence',
+    'Homepage updated with new category links and popular tools; directory supports new categories',
+    'Build and type checks pass; ready for launch'
+  ]},
   { date: '2026-03-08', items: [
     'Brand icon and global SEO metadata added',
     'Accessibility and header search improvements',

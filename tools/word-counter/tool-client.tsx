@@ -1,5 +1,6 @@
 "use client"
 import { useMemo, useRef, useEffect, useState } from 'react'
+import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 
 const LS_KEY = 'toolhub:word-counter:input'
@@ -25,6 +26,11 @@ export function WordCounter() {
 
   return (
     <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <Button variant="outline" onClick={async()=>{ const t = `Words: ${stats.words}\nChars: ${stats.chars}\nChars (no spaces): ${stats.charsNoSpaces}\nLines: ${stats.lines}`; try{ await navigator.clipboard.writeText(t) } catch{} }}>Copy Output</Button>
+        <Button variant="outline" onClick={()=>setInput('')}>Clear</Button>
+        <Button variant="outline" onClick={()=>setInput('Hello world')}>Sample</Button>
+      </div>
       <Textarea className="min-h-[200px]" value={input} onChange={e => setInput(e.target.value)} aria-label="Text input" />
       <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
         <div><span className="font-medium">Words:</span> {stats.words}</div>
@@ -35,4 +41,3 @@ export function WordCounter() {
     </div>
   )
 }
-

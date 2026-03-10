@@ -9,7 +9,9 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { Badge } from '@/components/ui/badge'
 import { Filter } from 'lucide-react'
 
-const CATEGORIES: Array<'all' | 'json' | 'text' | 'dev'> = ['all', 'json', 'text', 'dev']
+const CATEGORIES: Array<'all' | 'json' | 'text' | 'encoding' | 'dev' | 'web' | 'image' | 'color' | 'crypto' | 'seo' | 'data'> = [
+  'all', 'json', 'text', 'encoding', 'dev', 'web', 'image', 'color', 'crypto', 'seo', 'data'
+]
 
 export default function ToolDirectory() {
   const [query, setQuery] = useState('')
@@ -41,7 +43,7 @@ export default function ToolDirectory() {
           <Input
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="Search 40+ tools by name, keyword, or category…"
+            placeholder={`Search ${tools.length}+ tools by name, keyword, or category…`}
             aria-label="Search tools"
           />
         </div>

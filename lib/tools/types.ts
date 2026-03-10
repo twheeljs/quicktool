@@ -1,4 +1,14 @@
-export type ToolCategory = 'json' | 'text' | 'dev'
+export type ToolCategory =
+  | 'json'
+  | 'text'
+  | 'encoding'
+  | 'dev'
+  | 'web'
+  | 'image'
+  | 'color'
+  | 'crypto'
+  | 'seo'
+  | 'data'
 
 export interface ToolMeta {
   slug: string
@@ -17,4 +27,3 @@ export interface ToolModule {
   FAQ?: React.ComponentType
   Related?: React.ComponentType
 }
-

@@ -73,7 +73,7 @@ export const tools: ToolRegistryItem[] = [
     slug: 'base64-decoder',
     name: 'Base64 Decoder',
     description: 'Decode Base64 strings',
-    category: 'text',
+    category: 'encoding',
     keywords: ['base64', 'decode', 'text'],
     importPath: '@/tools/base64-decoder/module'
   },
@@ -97,7 +97,7 @@ export const tools: ToolRegistryItem[] = [
     slug: 'base64-encoder',
     name: 'Base64 Encoder',
     description: 'Encode text to Base64',
-    category: 'text',
+    category: 'encoding',
     keywords: ['base64', 'encode', 'text'],
     importPath: '@/tools/base64-encoder/module'
   },
@@ -105,7 +105,7 @@ export const tools: ToolRegistryItem[] = [
     slug: 'url-encoder',
     name: 'URL Encoder',
     description: 'Percent‑encode text for URLs',
-    category: 'text',
+    category: 'encoding',
     keywords: ['url', 'encode', 'uri'],
     importPath: '@/tools/url-encoder/module'
   },
@@ -113,7 +113,7 @@ export const tools: ToolRegistryItem[] = [
     slug: 'url-decoder',
     name: 'URL Decoder',
     description: 'Decode percent‑encoded URLs',
-    category: 'text',
+    category: 'encoding',
     keywords: ['url', 'decode', 'uri'],
     importPath: '@/tools/url-decoder/module'
   },
@@ -121,7 +121,7 @@ export const tools: ToolRegistryItem[] = [
     slug: 'html-encoder',
     name: 'HTML Encoder',
     description: 'Escape HTML special characters to entities',
-    category: 'text',
+    category: 'encoding',
     keywords: ['html','encode','entities'],
     importPath: '@/tools/html-encoder/module'
   },
@@ -129,7 +129,7 @@ export const tools: ToolRegistryItem[] = [
     slug: 'html-decoder',
     name: 'HTML Decoder',
     description: 'Decode HTML entities to text',
-    category: 'text',
+    category: 'encoding',
     keywords: ['html','decode','entities'],
     importPath: '@/tools/html-decoder/module'
   },
@@ -137,7 +137,7 @@ export const tools: ToolRegistryItem[] = [
     slug: 'unicode-encoder',
     name: 'Unicode Encoder',
     description: 'Convert text to \\uXXXX escapes',
-    category: 'text',
+    category: 'encoding',
     keywords: ['unicode','encode','escape'],
     importPath: '@/tools/unicode-encoder/module'
   },
@@ -145,7 +145,7 @@ export const tools: ToolRegistryItem[] = [
     slug: 'unicode-decoder',
     name: 'Unicode Decoder',
     description: 'Decode \\uXXXX escapes to text',
-    category: 'text',
+    category: 'encoding',
     keywords: ['unicode','decode','escape'],
     importPath: '@/tools/unicode-decoder/module'
   },
@@ -153,7 +153,7 @@ export const tools: ToolRegistryItem[] = [
     slug: 'text-to-binary',
     name: 'Text to Binary',
     description: 'Convert text to 8‑bit binary',
-    category: 'text',
+    category: 'encoding',
     keywords: ['binary','text','convert'],
     importPath: '@/tools/text-to-binary/module'
   },
@@ -161,7 +161,7 @@ export const tools: ToolRegistryItem[] = [
     slug: 'binary-to-text',
     name: 'Binary to Text',
     description: 'Convert 8‑bit binary to text',
-    category: 'text',
+    category: 'encoding',
     keywords: ['binary','text','convert'],
     importPath: '@/tools/binary-to-text/module'
   },
@@ -169,7 +169,7 @@ export const tools: ToolRegistryItem[] = [
     slug: 'timestamp-converter',
     name: 'Timestamp Converter',
     description: 'Convert between UNIX timestamps and dates',
-    category: 'dev',
+    category: 'data',
     keywords: ['time', 'epoch', 'date'],
     importPath: '@/tools/timestamp-converter/module'
   },
@@ -177,7 +177,7 @@ export const tools: ToolRegistryItem[] = [
     slug: 'jwt-decoder',
     name: 'JWT Decoder',
     description: 'Decode JWT header and payload',
-    category: 'dev',
+    category: 'web',
     keywords: ['jwt', 'token', 'decode'],
     importPath: '@/tools/jwt-decoder/module'
   },
@@ -225,7 +225,7 @@ export const tools: ToolRegistryItem[] = [
     slug: 'random-string-generator',
     name: 'Random String',
     description: 'Generate random strings with custom charset',
-    category: 'dev',
+    category: 'web',
     keywords: ['random', 'string', 'generator'],
     importPath: '@/tools/random-string-generator/module'
   },
@@ -297,7 +297,7 @@ export const tools: ToolRegistryItem[] = [
     slug: 'markdown-preview',
     name: 'Markdown Preview',
     description: 'Preview Markdown with a lightweight renderer',
-    category: 'dev',
+    category: 'web',
     keywords: ['markdown', 'preview', 'md'],
     importPath: '@/tools/markdown-preview/module'
   },
@@ -305,7 +305,7 @@ export const tools: ToolRegistryItem[] = [
     slug: 'css-formatter',
     name: 'CSS Formatter',
     description: 'Pretty‑print CSS with basic indentation',
-    category: 'dev',
+    category: 'web',
     keywords: ['css', 'format', 'style'],
     importPath: '@/tools/css-formatter/module'
   },
@@ -313,7 +313,7 @@ export const tools: ToolRegistryItem[] = [
     slug: 'js-formatter',
     name: 'JS Formatter',
     description: 'Pretty‑print JavaScript (basic)',
-    category: 'dev',
+    category: 'web',
     keywords: ['js', 'format', 'code'],
     importPath: '@/tools/js-formatter/module'
   },
@@ -321,9 +321,193 @@ export const tools: ToolRegistryItem[] = [
     slug: 'html-formatter',
     name: 'HTML Formatter',
     description: 'Pretty‑print HTML (basic)',
-    category: 'dev',
+    category: 'web',
     keywords: ['html', 'format', 'markup'],
     importPath: '@/tools/html-formatter/module'
+  },
+  {
+    slug: 'password-generator',
+    name: 'Password Generator',
+    description: 'Create strong passwords with custom rules',
+    category: 'dev',
+    keywords: ['password', 'generator', 'security'],
+    importPath: '@/tools/password-generator/module'
+  },
+  {
+    slug: 'random-number-generator',
+    name: 'Random Number Generator',
+    description: 'Generate random integers within a range',
+    category: 'web',
+    keywords: ['random', 'number', 'range'],
+    importPath: '@/tools/random-number-generator/module'
+  },
+  {
+    slug: 'jwt-encoder',
+    name: 'JWT Encoder',
+    description: 'Create signed HS256 JWTs from JSON',
+    category: 'web',
+    keywords: ['jwt', 'token', 'encode'],
+    importPath: '@/tools/jwt-encoder/module'
+  },
+  {
+    slug: 'regex-generator',
+    name: 'Regex Generator',
+    description: 'Build regular expressions from options',
+    category: 'dev',
+    keywords: ['regex', 'generate', 'pattern'],
+    importPath: '@/tools/regex-generator/module'
+  },
+  {
+    slug: 'cron-generator',
+    name: 'Cron Generator',
+    description: 'Compose 5-field cron expressions',
+    category: 'dev',
+    keywords: ['cron', 'schedule', 'generator'],
+    importPath: '@/tools/cron-generator/module'
+  },
+  {
+    slug: 'cron-parser',
+    name: 'Cron Parser',
+    description: 'Explain 5-field cron expressions',
+    category: 'dev',
+    keywords: ['cron', 'parse', 'schedule'],
+    importPath: '@/tools/cron-parser/module'
+  },
+  {
+    slug: 'user-agent-parser',
+    name: 'User Agent Parser',
+    description: 'Parse browser and OS from a UA string',
+    category: 'web',
+    keywords: ['user agent', 'browser', 'os'],
+    importPath: '@/tools/user-agent-parser/module'
+  },
+  {
+    slug: 'http-header-parser',
+    name: 'HTTP Header Parser',
+    description: 'Parse raw HTTP headers into a list',
+    category: 'web',
+    keywords: ['http', 'headers', 'parse'],
+    importPath: '@/tools/http-header-parser/module'
+  },
+  {
+    slug: 'url-parser',
+    name: 'URL Parser',
+    description: 'Inspect URL components and query params',
+    category: 'web',
+    keywords: ['url', 'parse', 'query'],
+    importPath: '@/tools/url-parser/module'
+  },
+  {
+    slug: 'query-string-parser',
+    name: 'Query String Parser',
+    description: 'Convert query strings to JSON',
+    category: 'web',
+    keywords: ['query', 'parse', 'params'],
+    importPath: '@/tools/query-string-parser/module'
+  },
+  {
+    slug: 'query-string-builder',
+    name: 'Query String Builder',
+    description: 'Build query strings from key–value pairs',
+    category: 'web',
+    keywords: ['query', 'build', 'params'],
+    importPath: '@/tools/query-string-builder/module'
+  },
+  {
+    slug: 'html-minifier',
+    name: 'HTML Minifier',
+    description: 'Minify HTML by removing comments and spaces',
+    category: 'web',
+    keywords: ['html', 'minify', 'optimize'],
+    importPath: '@/tools/html-minifier/module'
+  },
+  {
+    slug: 'css-minifier',
+    name: 'CSS Minifier',
+    description: 'Minify CSS by removing comments and spaces',
+    category: 'web',
+    keywords: ['css', 'minify', 'optimize'],
+    importPath: '@/tools/css-minifier/module'
+  },
+  {
+    slug: 'js-minifier',
+    name: 'JS Minifier',
+    description: 'Minify JavaScript (naïve) for quick use',
+    category: 'web',
+    keywords: ['js', 'minify', 'optimize'],
+    importPath: '@/tools/js-minifier/module'
+  },
+  {
+    slug: 'hex-to-rgb',
+    name: 'HEX to RGB',
+    description: 'Convert hex color codes to RGB/A',
+    category: 'color',
+    keywords: ['color', 'hex', 'rgb'],
+    importPath: '@/tools/hex-to-rgb/module'
+  },
+  {
+    slug: 'rgb-to-hex',
+    name: 'RGB to HEX',
+    description: 'Convert RGB/A to hex color codes',
+    category: 'color',
+    keywords: ['color', 'rgb', 'hex'],
+    importPath: '@/tools/rgb-to-hex/module'
+  },
+  {
+    slug: 'random-color',
+    name: 'Random Color',
+    description: 'Generate random colors and copy hex',
+    category: 'color',
+    keywords: ['color', 'random', 'hex'],
+    importPath: '@/tools/random-color/module'
+  },
+  {
+    slug: 'color-contrast-checker',
+    name: 'Contrast Checker',
+    description: 'Check contrast ratio and WCAG levels',
+    category: 'color',
+    keywords: ['color', 'contrast', 'wcag'],
+    importPath: '@/tools/color-contrast-checker/module'
+  },
+  {
+    slug: 'hsl-converter',
+    name: 'HSL Converter',
+    description: 'Convert between HSL and RGB',
+    category: 'color',
+    keywords: ['color', 'hsl', 'rgb'],
+    importPath: '@/tools/hsl-converter/module'
+  },
+  {
+    slug: 'rgba-converter',
+    name: 'RGBA Converter',
+    description: 'Convert between RGBA and HEX with alpha',
+    category: 'color',
+    keywords: ['color', 'rgba', 'hex'],
+    importPath: '@/tools/rgba-converter/module'
+  },
+  {
+    slug: 'base-converter',
+    name: 'Base Converter',
+    description: 'Convert numbers between bases 2–36',
+    category: 'data',
+    keywords: ['number', 'base', 'convert'],
+    importPath: '@/tools/base-converter/module'
+  },
+  {
+    slug: 'bytes-converter',
+    name: 'Bytes Converter',
+    description: 'Convert between B, KB, MB, GB, TB',
+    category: 'data',
+    keywords: ['bytes', 'convert', 'storage'],
+    importPath: '@/tools/bytes-converter/module'
+  },
+  {
+    slug: 'temperature-converter',
+    name: 'Temperature Converter',
+    description: 'Convert between °C, °F, and K',
+    category: 'data',
+    keywords: ['temperature', 'convert', 'celsius'],
+    importPath: '@/tools/temperature-converter/module'
   }
 ]
 

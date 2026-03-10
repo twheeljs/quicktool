@@ -37,14 +37,15 @@ c) Content Sections & Density
 - Semantic structure: ≥2 `h3` subheadings and ≥2 lists (`ul`/`ol`) across sections.
 
 d) UX Specification (client UI)
-- Desktop: two-panel Input/Output layout; top toolbar: Copy Output, Clear, Sample, plus one tool-specific action.
+- Desktop (if applicable): two-panel Input/Output layout; top toolbar: Copy Output, Clear, Sample, plus one tool-specific action.
 - Settings area with 2–4 meaningful options.
 - Mobile: tab/stack layout with persistent toolbar.
 - States: Empty, Error (actionable), Success (clear affordances like copy/download).
 - Quality: debounce expensive work; persist last input + settings in `localStorage` (opt-out safe); basic a11y (focusable controls, aria-labels, no hover-only UI).
 
 e) Metadata Rules
-- `ToolMeta.slug === <slug>`; `ToolMeta.category ∈ { 'json','text','dev' }`.
+
+- `ToolMeta.slug === <slug>`; `ToolMeta.category ∈ { 'json','text','encoding','dev','web','image','color','crypto','seo','data' }`.
 - Name/description/keywords align with actual behavior and content.
 
 f) SEO & Internal Links

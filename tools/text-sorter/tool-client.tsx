@@ -2,6 +2,7 @@
 import { useMemo, useRef, useEffect, useState } from 'react'
 import { Textarea } from '@/components/ui/textarea'
 import { Checkbox } from '@/components/ui/checkbox'
+import { Button } from '@/components/ui/button'
 
 const LS_KEY='toolhub:text-sorter:input'
 
@@ -22,6 +23,11 @@ export function TextSorter(){
   },[input,desc,unique,ci])
   return (
     <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <Button variant="outline" onClick={async()=>{ try{ await navigator.clipboard.writeText(output) } catch{} }}>Copy Output</Button>
+        <Button variant="outline" onClick={()=>setInput('')}>Clear</Button>
+        <Button variant="outline" onClick={()=>setInput('b\na\nA')}>Sample</Button>
+      </div>
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <label className="flex items-center gap-1"><Checkbox checked={desc} onChange={e=>setDesc((e.target as HTMLInputElement).checked)} /> Desc</label>
         <label className="flex items-center gap-1"><Checkbox checked={unique} onChange={e=>setUnique((e.target as HTMLInputElement).checked)} /> Unique</label>

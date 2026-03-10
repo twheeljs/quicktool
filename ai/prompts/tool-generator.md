@@ -83,7 +83,7 @@ Related (REQUIRED)
 
 Metadata rules
 - ToolMeta.slug must equal folder name <slug>
-- ToolMeta.category must be one of: 'json' | 'text' | 'dev'
+- ToolMeta.category must be one of: 'json' | 'text' | 'encoding' | 'dev' | 'web' | 'image' | 'color' | 'crypto' | 'seo' | 'data'
 - ToolMeta.name/description/keywords must match the actual tool behavior and content
 
 Output format (STRICT)

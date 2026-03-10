@@ -16,14 +16,22 @@ export default function HomePage() {
           QuickTool is a fast and simple online toolbox for developers and creators. It provides a growing collection of lightweight tools that work instantly in the browser.
         </p>
         <div className="mt-4 text-xs text-gray-600 dark:text-gray-400">Runs locally in your browser where possible. No sign‑up.</div>
-        <div className="mt-4 flex items-center justify-center gap-3 text-sm">
+        <div className="mt-4 flex items-center justify-center gap-3 text-sm flex-wrap">
           <Link href="#directory" className="underline underline-offset-4 hover:text-gray-900 dark:hover:text-gray-100">Browse all tools</Link>
           <span aria-hidden>•</span>
-          <Link href="/categories/json" className="underline underline-offset-4 hover:text-gray-900 dark:hover:text-gray-100">JSON tools</Link>
+          <Link href="/categories/json" className="underline underline-offset-4 hover:text-gray-900 dark:hover:text-gray-100">JSON</Link>
           <span aria-hidden>·</span>
-          <Link href="/categories/text" className="underline underline-offset-4 hover:text-gray-900 dark:hover:text-gray-100">Text tools</Link>
+          <Link href="/categories/text" className="underline underline-offset-4 hover:text-gray-900 dark:hover:text-gray-100">Text</Link>
           <span aria-hidden>·</span>
-          <Link href="/categories/dev" className="underline underline-offset-4 hover:text-gray-900 dark:hover:text-gray-100">Dev tools</Link>
+          <Link href="/categories/encoding" className="underline underline-offset-4 hover:text-gray-900 dark:hover:text-gray-100">Encoding</Link>
+          <span aria-hidden>·</span>
+          <Link href="/categories/web" className="underline underline-offset-4 hover:text-gray-900 dark:hover:text-gray-100">Web</Link>
+          <span aria-hidden>·</span>
+          <Link href="/categories/color" className="underline underline-offset-4 hover:text-gray-900 dark:hover:text-gray-100">Color</Link>
+          <span aria-hidden>·</span>
+          <Link href="/categories/data" className="underline underline-offset-4 hover:text-gray-900 dark:hover:text-gray-100">Data</Link>
+          <span aria-hidden>·</span>
+          <Link href="/categories/dev" className="underline underline-offset-4 hover:text-gray-900 dark:hover:text-gray-100">Dev</Link>
         </div>
       </section>
 
@@ -44,12 +52,12 @@ export default function HomePage() {
           </CardHeader>
           <CardContent className="text-sm text-gray-700 dark:text-gray-300 space-y-3">
             <p>
-              QuickTool unifies essential <Link className="underline underline-offset-4" href="/categories/json">JSON utilities</Link>, practical <Link className="underline underline-offset-4" href="/categories/text">text helpers</Link>, and targeted <Link className="underline underline-offset-4" href="/categories/dev">developer tools</Link> in one place.
+              QuickTool unifies essential <Link className="underline underline-offset-4" href="/categories/json">JSON utilities</Link>, practical <Link className="underline underline-offset-4" href="/categories/text">text helpers</Link>, and targeted <Link className="underline underline-offset-4" href="/categories/web">web/dev tools</Link>—plus <Link className="underline underline-offset-4" href="/categories/encoding">encoding</Link>, <Link className="underline underline-offset-4" href="/categories/color">color</Link>, and <Link className="underline underline-offset-4" href="/categories/data">data</Link> converters.
             </p>
             <ul className="list-disc pl-5 space-y-1">
               <li>Format, minify, diff, and validate JSON for quick debugging.</li>
-              <li>Encode/decode and convert text, Base64, and Unicode safely.</li>
-              <li>Clear error states and examples for faster troubleshooting.</li>
+              <li>Encode/decode URLs, Base64, HTML, and Unicode safely.</li>
+              <li>Parse URLs, headers, and user‑agents with clear, actionable output.</li>
             </ul>
           </CardContent>
         </Card>
@@ -61,8 +69,8 @@ export default function HomePage() {
           <CardContent className="text-sm text-gray-700 dark:text-gray-300">
             <ul className="space-y-2">
               <li><Link className="underline underline-offset-4" href="/tools/json-viewer">JSON Viewer</Link> — inspect and navigate large JSON documents.</li>
-              <li><Link className="underline underline-offset-4" href="/tools/base64-decoder">Base64 Decoder</Link> — decode strings in your browser.</li>
-              <li><Link className="underline underline-offset-4" href="/tools/regex-tester">Regex Tester</Link> — iterate quickly with live matches.</li>
+              <li><Link className="underline underline-offset-4" href="/tools/url-parser">URL Parser</Link> — inspect components and query params.</li>
+              <li><Link className="underline underline-offset-4" href="/tools/color-contrast-checker">Contrast Checker</Link> — check AA/AAA contrast quickly.</li>
             </ul>
           </CardContent>
         </Card>
