@@ -54,7 +54,7 @@ export function Sha256Generator() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="text-sm text-gray-600 block mb-1">Input Text</label>
+          <label className="text-sm text-gray-600 dark:text-gray-300 block mb-1">Input Text</label>
           <Textarea
             className="font-mono min-h-[180px]"
             value={input}
@@ -64,11 +64,11 @@ export function Sha256Generator() {
         </div>
         <Card>
           <CardContent className="pt-4">
-            <label className="text-sm text-gray-600 block mb-1">SHA-256 Hash</label>
-            <div className="bg-gray-50 p-3 rounded border min-h-[180px] overflow-auto">
+            <label className="text-sm text-gray-600 dark:text-gray-300 block mb-1">SHA-256 Hash</label>
+            <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 min-h-[180px] overflow-auto">
               <pre className="font-mono text-sm break-all">{hash || 'Enter text to generate hash'}</pre>
             </div>
-            <p className="text-xs text-gray-500 mt-2">Length: 64 characters (256 bits)</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">Length: 64 characters (256 bits)</p>
           </CardContent>
         </Card>
       </div>

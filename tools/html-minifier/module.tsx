@@ -73,7 +73,7 @@ function Example() {
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`<div>  Hello <!-- comment --> world </div>`}</pre>
         <p>Output:</p>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`<div>Hello world</div>`}</pre>
-        <p className="text-sm text-gray-700">Comments removed and spaces collapsed.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Comments removed and spaces collapsed.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: Tag gaps</h3>
@@ -81,7 +81,7 @@ function Example() {
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`<span> A </span> <span> B </span>`}</pre>
         <p>Output:</p>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`<span> A </span><span> B </span>`}</pre>
-        <p className="text-sm text-gray-700">Inter‑tag spaces removed (<code>&gt;&lt;</code> preserved).</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Inter‑tag spaces removed (<code>&gt;&lt;</code> preserved).</p>
       </div>
     </div>
   )

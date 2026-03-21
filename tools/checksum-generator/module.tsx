@@ -54,9 +54,9 @@ function Example() {
       <div>
         <h3 className="text-base font-semibold">Example</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`Hello World`}</pre>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`Hello World`}</pre>
         <p>Output (CRC32):</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`4a17b156`}</pre>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`4a17b156`}</pre>
       </div>
     </div>
   )

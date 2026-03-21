@@ -72,18 +72,18 @@ function Example() {
       <div>
         <h3 className="text-base font-semibold">Example 1: Text Hash</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`Hello World`}</pre>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`Hello World`}</pre>
         <p>Output:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`0a4d55a8d778e5022fab701977c5d840bbc486d0`}</pre>
-        <p className="text-sm text-gray-700">SHA-1 produces a 40-character hex string.</p>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`0a4d55a8d778e5022fab701977c5d840bbc486d0`}</pre>
+        <p className="text-sm text-gray-700 dark:text-gray-300">SHA-1 produces a 40-character hex string.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: Empty String</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`(empty string)`}</pre>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`(empty string)`}</pre>
         <p>Output:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`da39a3ee5e6b4b0d3255bfef95601890afd80709`}</pre>
-        <p className="text-sm text-gray-700">Even empty input produces a consistent hash.</p>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`da39a3ee5e6b4b0d3255bfef95601890afd80709`}</pre>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Even empty input produces a consistent hash.</p>
       </div>
     </div>
   )

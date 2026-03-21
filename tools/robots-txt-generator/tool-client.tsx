@@ -166,7 +166,7 @@ export function RobotsTxtGenerator() {
 
                   <div className="space-y-1">
                     {rule.paths.map((p, i) => (
-                      <div key={i} className="flex items-center justify-between bg-gray-50 p-2 rounded text-sm">
+                      <div key={i} className="flex items-center justify-between bg-gray-50 dark:bg-gray-800 p-2 rounded text-sm">
                         <span>
                           <span className={`font-mono ${p.type === 'allow' ? 'text-green-600' : 'text-red-600'}`}>
                             {p.type.toUpperCase()}
@@ -206,12 +206,12 @@ export function RobotsTxtGenerator() {
           <Card>
             <CardContent className="pt-4">
               <h3 className="font-medium mb-2">Common Paths</h3>
-              <ul className="text-sm space-y-1 text-gray-600">
-                <li><code className="bg-gray-100 px-1">/admin/</code> - Block admin area</li>
-                <li><code className="bg-gray-100 px-1">/private/</code> - Block private content</li>
-                <li><code className="bg-gray-100 px-1">/tmp/</code> - Block temporary files</li>
-                <li><code className="bg-gray-100 px-1">/*.pdf$</code> - Block all PDF files</li>
-                <li><code className="bg-gray-100 px-1">/</code> - Block entire site</li>
+              <ul className="text-sm space-y-1 text-gray-600 dark:text-gray-300">
+                <li><code className="bg-gray-100 dark:bg-gray-700 px-1">/admin/</code> - Block admin area</li>
+                <li><code className="bg-gray-100 dark:bg-gray-700 px-1">/private/</code> - Block private content</li>
+                <li><code className="bg-gray-100 dark:bg-gray-700 px-1">/tmp/</code> - Block temporary files</li>
+                <li><code className="bg-gray-100 dark:bg-gray-700 px-1">/*.pdf$</code> - Block all PDF files</li>
+                <li><code className="bg-gray-100 dark:bg-gray-700 px-1">/</code> - Block entire site</li>
               </ul>
             </CardContent>
           </Card>

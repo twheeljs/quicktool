@@ -71,13 +71,13 @@ function Example() {
       <div>
         <h3 className="text-base font-semibold">Example 1: Repeated keys</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`a=1&b=2&b=3`}</pre>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`a=1&b=2&b=3`}</pre>
         <p>Output:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`{
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`{
   "a": "1",
   "b": ["2", "3"]
 }`}</pre>
-        <p className="text-sm text-gray-700">Repeated keys become arrays to preserve all values.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Repeated keys become arrays to preserve all values.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: Decoding values</h3>
@@ -87,7 +87,7 @@ function Example() {
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`{
   "q": "hello world"
 }`}</pre>
-        <p className="text-sm text-gray-700">Percent‑encoded characters are converted to readable text.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Percent‑encoded characters are converted to readable text.</p>
       </div>
     </div>
   )

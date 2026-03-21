@@ -55,11 +55,11 @@ function Example() {
       <div>
         <h3 className="text-base font-semibold">Example: API Signature</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`Message: {"user": "john", "action": "update"}
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`Message: {"user": "john", "action": "update"}
 Key: my-secret-key
 Algorithm: SHA-256`}</pre>
         <p>Output:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`a1b2c3d4e5f6...`}</pre>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`a1b2c3d4e5f6...`}</pre>
       </div>
     </div>
   )

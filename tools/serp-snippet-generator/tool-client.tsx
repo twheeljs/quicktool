@@ -165,11 +165,11 @@ export function SerpSnippetGenerator() {
           <Card className="border rounded-lg shadow-sm max-w-[600px]">
             <CardContent className="p-4">
               <div className="space-y-1">
-                <p className="text-xs text-gray-500 truncate">{displayUrl}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{displayUrl}</p>
                 <h3 className="text-blue-700 text-xl font-normal hover:underline cursor-pointer line-clamp-2">
                   {title ? highlightKeyword(title, 60) : 'Page Title'}
                 </h3>
-                <p className="text-sm text-gray-600 leading-snug">
+                <p className="text-sm text-gray-600 dark:text-gray-300 leading-snug">
                   {description ? highlightKeyword(description, 160) : 'Meta description will appear here...'}
                 </p>
               </div>
@@ -180,16 +180,16 @@ export function SerpSnippetGenerator() {
             <CardContent className="pt-4">
               <h3 className="font-medium mb-2">SEO Checklist</h3>
               <ul className="space-y-1 text-sm">
-                <li className={titleLength >= 30 && titleLength <= 60 ? 'text-green-600' : 'text-gray-500'}>
+                <li className={titleLength >= 30 && titleLength <= 60 ? 'text-green-600' : 'text-gray-500 dark:text-gray-400'}>
                   {titleLength >= 30 && titleLength <= 60 ? 'Title length is optimal (30-60 chars)' : 'Title should be 30-60 characters'}
                 </li>
-                <li className={descLength >= 120 && descLength <= 160 ? 'text-green-600' : 'text-gray-500'}>
+                <li className={descLength >= 120 && descLength <= 160 ? 'text-green-600' : 'text-gray-500 dark:text-gray-400'}>
                   {descLength >= 120 && descLength <= 160 ? 'Description length is optimal' : 'Description should be 120-160 characters'}
                 </li>
-                <li className={keywordInTitle ? 'text-green-600' : 'text-gray-500'}>
+                <li className={keywordInTitle ? 'text-green-600' : 'text-gray-500 dark:text-gray-400'}>
                   {keywordInTitle ? 'Keyword appears in title' : 'Add keyword to title'}
                 </li>
-                <li className={keywordInDesc ? 'text-green-600' : 'text-gray-500'}>
+                <li className={keywordInDesc ? 'text-green-600' : 'text-gray-500 dark:text-gray-400'}>
                   {keywordInDesc ? 'Keyword appears in description' : 'Add keyword to description'}
                 </li>
               </ul>
@@ -198,7 +198,7 @@ export function SerpSnippetGenerator() {
 
           <div>
             <label className="text-sm font-medium">Generated Meta Tags</label>
-            <pre className="mt-1 bg-gray-50 p-3 rounded border overflow-auto text-xs font-mono">
+            <pre className="mt-1 bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-xs font-mono">
               {generateMetaTags()}
             </pre>
           </div>

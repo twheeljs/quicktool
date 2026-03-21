@@ -41,7 +41,7 @@ function Example() {
   return (
     <div>
       <h3 className="text-base font-semibold">Example</h3>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`#3ea7f2`}</pre>
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`#3ea7f2`}</pre>
     </div>
   )
 }

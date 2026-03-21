@@ -72,18 +72,18 @@ function Example() {
       <div>
         <h3 className="text-base font-semibold">Example 1: Simple Text</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`Hello World`}</pre>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`Hello World`}</pre>
         <p>Output:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`b10a8db164e0754105b7a99be72e3fe5`}</pre>
-        <p className="text-sm text-gray-700">MD5 hash of "Hello World".</p>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`b10a8db164e0754105b7a99be72e3fe5`}</pre>
+        <p className="text-sm text-gray-700 dark:text-gray-300">MD5 hash of "Hello World".</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: URL Slug</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`quicktool-md5-generator`}</pre>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`quicktool-md5-generator`}</pre>
         <p>Output:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`8d5e9e2b3c1f4a67890abcdef1234567`}</pre>
-        <p className="text-sm text-gray-700">MD5 hash creates a fixed-length identifier from any input.</p>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`8d5e9e2b3c1f4a67890abcdef1234567`}</pre>
+        <p className="text-sm text-gray-700 dark:text-gray-300">MD5 hash creates a fixed-length identifier from any input.</p>
       </div>
     </div>
   )

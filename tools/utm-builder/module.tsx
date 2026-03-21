@@ -58,7 +58,7 @@ function Example() {
         <li>Campaign: summer_sale</li>
       </ul>
       <p className="mt-2">Generated URL:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto text-xs">{`https://example.com?utm_source=newsletter&utm_medium=email&utm_campaign=summer_sale`}</pre>
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-xs">{`https://example.com?utm_source=newsletter&utm_medium=email&utm_campaign=summer_sale`}</pre>
     </div>
   )
 }

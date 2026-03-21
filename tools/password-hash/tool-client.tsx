@@ -57,7 +57,7 @@ export function PasswordHash() {
           <CardContent className="pt-4 space-y-4">
             <h3 className="font-semibold">Generate Password Hash</h3>
             <div>
-              <label className="text-sm text-gray-600 block mb-1">Password</label>
+              <label className="text-sm text-gray-600 dark:text-gray-300 block mb-1">Password</label>
               <Input
                 type="password"
                 value={password}
@@ -90,11 +90,11 @@ export function PasswordHash() {
               <div className="space-y-3">
                 <div>
                   <label className="text-sm text-gray-600 block mb-1">Salt (hex)</label>
-                  <pre className="bg-gray-50 p-2 rounded text-sm font-mono break-all">{result.salt}</pre>
+                  <pre className="bg-gray-50 dark:bg-gray-800 p-2 rounded text-sm font-mono break-all">{result.salt}</pre>
                 </div>
                 <div>
                   <label className="text-sm text-gray-600 block mb-1">Hash (hex)</label>
-                  <pre className="bg-gray-50 p-2 rounded text-sm font-mono break-all">{result.hash}</pre>
+                  <pre className="bg-gray-50 dark:bg-gray-800 p-2 rounded text-sm font-mono break-all">{result.hash}</pre>
                 </div>
                 <Button
                   onClick={() => navigator.clipboard.writeText(`${result.salt}:${result.hash}`)}
@@ -105,7 +105,7 @@ export function PasswordHash() {
                 </Button>
               </div>
             ) : (
-              <p className="text-gray-500 text-sm">Enter a password and generate hash</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">Enter a password and generate hash</p>
             )}
           </CardContent>
         </Card>

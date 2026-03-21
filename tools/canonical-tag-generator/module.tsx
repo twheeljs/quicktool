@@ -50,9 +50,9 @@ function Example() {
     <div>
       <h3 className="text-base font-semibold">Example</h3>
       <p>Canonical URL:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`https://example.com/products/coffee-beans`}</pre>
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`https://example.com/products/coffee-beans`}</pre>
       <p>Generated tag:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`<link rel="canonical" href="https://example.com/products/coffee-beans" />`}</pre>
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`<link rel="canonical" href="https://example.com/products/coffee-beans" />`}</pre>
     </div>
   )
 }

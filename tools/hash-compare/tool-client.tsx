@@ -59,7 +59,7 @@ export function HashCompare() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Card>
           <CardContent className="pt-4">
-            <label className="text-sm text-gray-600 block mb-1">Hash 1</label>
+            <label className="text-sm text-gray-600 dark:text-gray-300 block mb-1">Hash 1</label>
             <Input
               className="font-mono"
               value={hash1}
@@ -71,7 +71,7 @@ export function HashCompare() {
 
         <Card>
           <CardContent className="pt-4">
-            <label className="text-sm text-gray-600 block mb-1">Hash 2</label>
+            <label className="text-sm text-gray-600 dark:text-gray-300 block mb-1">Hash 2</label>
             <Input
               className="font-mono"
               value={hash2}
@@ -85,8 +85,8 @@ export function HashCompare() {
       <Card>
         <CardContent className="pt-4">
           <div className={`text-center py-4 rounded ${
-            comparison.match === null ? 'bg-gray-100 text-gray-600' :
-            comparison.match ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+            comparison.match === null ? 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300' :
+            comparison.match ? 'bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-400' : 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-400'
           }`}>
             <p className="text-lg font-semibold">{comparison.message}</p>
           </div>
@@ -94,12 +94,12 @@ export function HashCompare() {
           {comparison.match === false && hash1 && hash2 && (
             <div className="mt-4 grid grid-cols-2 gap-4">
               <div>
-                <label className="text-xs text-gray-500 block mb-1">Hash 1 (normalized)</label>
-                <p className="font-mono text-sm break-all bg-gray-50 p-2 rounded">{hash1.trim().toLowerCase()}</p>
+                <label className="text-xs text-gray-500 dark:text-gray-400 block mb-1">Hash 1 (normalized)</label>
+                <p className="font-mono text-sm break-all bg-gray-50 dark:bg-gray-800 p-2 rounded">{hash1.trim().toLowerCase()}</p>
               </div>
               <div>
-                <label className="text-xs text-gray-500 block mb-1">Hash 2 (normalized)</label>
-                <p className="font-mono text-sm break-all bg-gray-50 p-2 rounded">{hash2.trim().toLowerCase()}</p>
+                <label className="text-xs text-gray-500 dark:text-gray-400 block mb-1">Hash 2 (normalized)</label>
+                <p className="font-mono text-sm break-all bg-gray-50 dark:bg-gray-800 p-2 rounded">{hash2.trim().toLowerCase()}</p>
               </div>
             </div>
           )}

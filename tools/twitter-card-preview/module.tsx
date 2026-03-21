@@ -51,7 +51,7 @@ function Example() {
     <div>
       <h3 className="text-base font-semibold">Example</h3>
       <p>Twitter Card tags:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto text-xs">{`<meta name="twitter:card" content="summary_large_image" />
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-xs">{`<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="10 Tips for Better Coffee" />
 <meta name="twitter:description" content="Expert barista tips for brewing the perfect cup." />
 <meta name="twitter:image" content="https://example.com/coffee.jpg" />`}</pre>

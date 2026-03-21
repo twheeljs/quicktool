@@ -51,7 +51,7 @@ function Example() {
   return (
     <div>
       <h3 className="text-base font-semibold">Example CSV Input</h3>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto text-xs">{`Name,Email,Department
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-xs">{`Name,Email,Department
 John Doe,john@example.com,Engineering
 Jane Smith,jane@example.com,Marketing
 Bob Wilson,bob@example.com,Sales`}</pre>

@@ -87,7 +87,7 @@ export function CanonicalTagGenerator() {
           <Card>
             <CardContent className="pt-4">
               <h3 className="font-medium mb-2">What is a Canonical Tag?</h3>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-gray-600 dark:text-gray-300">
                 A canonical tag tells search engines which URL is the preferred version
                 when multiple URLs contain similar or identical content. This helps prevent
                 duplicate content issues and consolidates ranking signals.
@@ -117,8 +117,8 @@ export function CanonicalTagGenerator() {
                 <h3 className="font-medium">HTML Tag</h3>
                 <Button variant="outline" size="sm" onClick={onCopyHtml} disabled={!isValidUrl}>Copy</Button>
               </div>
-              <p className="text-xs text-gray-500 mb-2">Add this to the &lt;head&gt; section of your page:</p>
-              <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm font-mono">
+              <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">Add this to the &lt;head&gt; section of your page:</p>
+              <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm font-mono">
                 {htmlTag || '<link rel="canonical" href="..." />'}
               </pre>
             </CardContent>
@@ -130,8 +130,8 @@ export function CanonicalTagGenerator() {
                 <h3 className="font-medium">HTTP Header</h3>
                 <Button variant="outline" size="sm" onClick={onCopyHeader} disabled={!isValidUrl}>Copy</Button>
               </div>
-              <p className="text-xs text-gray-500 mb-2">Use for PDFs, images, or other non-HTML resources:</p>
-              <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm font-mono">
+              <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">Use for PDFs, images, or other non-HTML resources:</p>
+              <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm font-mono">
                 {httpHeader || 'Link: <...>; rel="canonical"'}
               </pre>
             </CardContent>

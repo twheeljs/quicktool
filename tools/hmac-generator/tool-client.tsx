@@ -56,7 +56,7 @@ export function HmacGenerator() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-4">
           <div>
-            <label className="text-sm text-gray-600 block mb-1">Message</label>
+            <label className="text-sm text-gray-600 dark:text-gray-300 block mb-1">Message</label>
             <Textarea
               className="min-h-[120px]"
               value={message}
@@ -65,7 +65,7 @@ export function HmacGenerator() {
             />
           </div>
           <div>
-            <label className="text-sm text-gray-600 block mb-1">Secret Key</label>
+            <label className="text-sm text-gray-600 dark:text-gray-300 block mb-1">Secret Key</label>
             <Input
               type="password"
               value={key}
@@ -78,7 +78,7 @@ export function HmacGenerator() {
         <Card>
           <CardContent className="pt-4">
             <label className="text-sm text-gray-600 block mb-1">HMAC Signature</label>
-            <div className="bg-gray-50 p-3 rounded border min-h-[120px]">
+            <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 min-h-[120px]">
               <pre className="font-mono text-sm break-all">{hmac || 'Enter message and key to generate HMAC'}</pre>
             </div>
             <Button

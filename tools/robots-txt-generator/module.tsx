@@ -51,13 +51,13 @@ function Example() {
   return (
     <div>
       <h3 className="text-base font-semibold">Example robots.txt</h3>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto text-xs">{`User-agent: *
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-xs">{`User-agent: *
 Disallow: /admin/
 Disallow: /private/
 Allow: /
 
 Sitemap: https://example.com/sitemap.xml`}</pre>
-      <p className="mt-2 text-sm text-gray-700">This allows all bots to crawl the site except for /admin/ and /private/ directories.</p>
+      <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">This allows all bots to crawl the site except for /admin/ and /private/ directories.</p>
     </div>
   )
 }

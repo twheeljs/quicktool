@@ -73,25 +73,25 @@ function Example() {
       <div>
         <h3 className="text-base font-semibold">Example 1: Solid Color Conversion</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`Color: #3b82f6
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`Color: #3b82f6
 Alpha: 1 (solid)`}</pre>
         <p>Output:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`HEX: #3b82f6
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`HEX: #3b82f6
 RGB: rgb(59, 130, 246)
 HSL: hsl(217, 91%, 60%)
 Named: dodgerblue`}</pre>
-        <p className="text-sm text-gray-700">All CSS formats for a solid blue color.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">All CSS formats for a solid blue color.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: Transparent Color</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`Color: #3b82f6
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`Color: #3b82f6
 Alpha: 0.5 (50% transparent)`}</pre>
         <p>Output:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`RGBA: rgba(59, 130, 246, 0.5)
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`RGBA: rgba(59, 130, 246, 0.5)
 HSLA: hsla(217, 91%, 60%, 0.5)
 HEX with alpha: #3b82f680`}</pre>
-        <p className="text-sm text-gray-700">CSS formats for a semi-transparent blue.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">CSS formats for a semi-transparent blue.</p>
       </div>
     </div>
   )

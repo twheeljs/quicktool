@@ -141,7 +141,7 @@ export function CssColorGenerator() {
                 className="w-20 h-20 rounded cursor-pointer border-0"
               />
               <div className="flex-1">
-                <label className="text-sm text-gray-600">HEX Value</label>
+                <label className="text-sm text-gray-600 dark:text-gray-300">HEX Value</label>
                 <Input
                   value={color}
                   onChange={e => setColor(e.target.value)}
@@ -151,7 +151,7 @@ export function CssColorGenerator() {
             </div>
 
             <div>
-              <label className="text-sm text-gray-600">Alpha / Opacity: {alpha}%</label>
+              <label className="text-sm text-gray-600 dark:text-gray-300">Alpha / Opacity: {alpha}%</label>
               <Slider
                 value={[alpha]}
                 onValueChange={v => setAlpha(v[0])}
@@ -188,9 +188,9 @@ export function CssColorGenerator() {
                   { label: 'Named', value: formats.named || 'No exact match' },
                   { label: 'CSS Variable', value: formats.cssVar }
                 ].map(f => (
-                  <div key={f.label} className="flex items-center justify-between bg-gray-50 p-2 rounded">
+                  <div key={f.label} className="flex items-center justify-between bg-gray-50 dark:bg-gray-800 p-2 rounded">
                     <div>
-                      <span className="text-xs text-gray-500">{f.label}</span>
+                      <span className="text-xs text-gray-500 dark:text-gray-400">{f.label}</span>
                       <p className="font-mono text-sm">{f.value}</p>
                     </div>
                     <Button

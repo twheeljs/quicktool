@@ -84,7 +84,7 @@ function Example() {
         <p>Input options: ^, $, letters, digits, <code>i</code> off.</p>
         <p>Output:</p>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{'/^[A-Za-z0-9]+$/'}</pre>
-        <p className="text-sm text-gray-700">Anchors restrict the match to the entire string; characters limited to letters and digits.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Anchors restrict the match to the entire string; characters limited to letters and digits.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: Custom body</h3>
@@ -92,7 +92,7 @@ function Example() {
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`[A-Za-z0-9_-]{3,16}`}</pre>
         <p>Output:</p>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{'/^[A-Za-z0-9_-]{3,16}$/'}</pre>
-        <p className="text-sm text-gray-700">A constrained username pattern between 3 and 16 characters.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">A constrained username pattern between 3 and 16 characters.</p>
       </div>
     </div>
   )

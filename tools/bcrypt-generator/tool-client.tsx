@@ -30,7 +30,7 @@ export function BcryptGenerator() {
           <CardContent className="pt-4 space-y-4">
             <h3 className="font-semibold">Generate Bcrypt Hash</h3>
             <div>
-              <label className="text-sm text-gray-600 block mb-1">Password</label>
+              <label className="text-sm text-gray-600 dark:text-gray-300 block mb-1">Password</label>
               <Input
                 type="password"
                 value={password}
@@ -39,7 +39,7 @@ export function BcryptGenerator() {
               />
             </div>
             <div>
-              <label className="text-sm text-gray-600 block mb-1">Cost Factor: {cost}</label>
+              <label className="text-sm text-gray-600 dark:text-gray-300 block mb-1">Cost Factor: {cost}</label>
               <input
                 type="range"
                 min="4"
@@ -57,7 +57,7 @@ export function BcryptGenerator() {
         <Card>
           <CardContent className="pt-4">
             <h3 className="font-semibold mb-2">Generated Hash</h3>
-            <div className="bg-gray-50 p-3 rounded border min-h-[100px]">
+            <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 min-h-[100px]">
               <pre className="font-mono text-sm break-all">{hash || 'Hash will appear here...'}</pre>
             </div>
             <Button

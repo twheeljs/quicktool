@@ -51,7 +51,7 @@ function Example() {
     <div>
       <h3 className="text-base font-semibold">Example</h3>
       <p>Open Graph tags:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto text-xs">{`<meta property="og:title" content="10 Tips for Better Coffee" />
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-xs">{`<meta property="og:title" content="10 Tips for Better Coffee" />
 <meta property="og:description" content="Learn how to brew the perfect cup of coffee with these expert tips from professional baristas." />
 <meta property="og:image" content="https://example.com/coffee-tips.jpg" />
 <meta property="og:url" content="https://example.com/coffee-tips" />`}</pre>

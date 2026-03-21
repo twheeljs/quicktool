@@ -79,7 +79,7 @@ Angle: 135deg
 Colors: #667eea → #764ba2`}</pre>
         <p>Output:</p>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);`}</pre>
-        <p className="text-sm text-gray-700">Popular diagonal gradient from blue to purple.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Popular diagonal gradient from blue to purple.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: Radial Gradient</h3>
@@ -89,7 +89,7 @@ Shape: Circle
 Colors: #fff → #000`}</pre>
         <p>Output:</p>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`background: radial-gradient(circle, #ffffff 0%, #000000 100%);`}</pre>
-        <p className="text-sm text-gray-700">Radial gradient creating a spotlight effect.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Radial gradient creating a spotlight effect.</p>
       </div>
     </div>
   )

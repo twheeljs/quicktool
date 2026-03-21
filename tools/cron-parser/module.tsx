@@ -68,12 +68,12 @@ function Example() {
       <div>
         <h3 className="text-base font-semibold">Example 1: Every 5 minutes</h3>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`*/5 * * * *`}</pre>
-        <p className="text-sm text-gray-700">Minute: every 5; others: every value.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Minute: every 5; others: every value.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: @daily</h3>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`@daily`}</pre>
-        <p className="text-sm text-gray-700">Expands to <code>0 0 * * *</code> (midnight every day).</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Expands to <code>0 0 * * *</code> (midnight every day).</p>
       </div>
     </div>
   )

@@ -86,7 +86,7 @@ export function MetaTagPreview() {
               placeholder="Enter page title..."
               className="mt-1"
             />
-            <p className={`text-xs mt-1 ${titleWarn ? 'text-orange-600' : 'text-gray-500'}`}>
+            <p className={`text-xs mt-1 ${titleWarn ? 'text-orange-600' : 'text-gray-500 dark:text-gray-400'}`}>
               {titleLength} characters {titleWarn && '(recommended: 50-60)'}
             </p>
           </div>
@@ -99,7 +99,7 @@ export function MetaTagPreview() {
               placeholder="Enter meta description..."
               className="mt-1 min-h-[100px]"
             />
-            <p className={`text-xs mt-1 ${descWarn ? 'text-orange-600' : 'text-gray-500'}`}>
+            <p className={`text-xs mt-1 ${descWarn ? 'text-orange-600' : 'text-gray-500 dark:text-gray-400'}`}>
               {descLength} characters {descWarn && '(recommended: 150-160)'}
             </p>
           </div>
@@ -120,11 +120,11 @@ export function MetaTagPreview() {
           <Card className="border rounded-lg shadow-sm">
             <CardContent className="p-4">
               <div className="space-y-1">
-                <p className="text-xs text-gray-500 truncate">{displayUrl}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{displayUrl}</p>
                 <h3 className="text-blue-700 text-lg font-medium hover:underline cursor-pointer line-clamp-2">
                   {displayTitle || 'Page Title'}
                 </h3>
-                <p className="text-sm text-gray-600 line-clamp-2">
+                <p className="text-sm text-gray-600 dark:text-gray-300 line-clamp-2">
                   {displayDesc || 'Meta description will appear here...'}
                 </p>
               </div>
@@ -133,7 +133,7 @@ export function MetaTagPreview() {
 
           <div>
             <label className="text-sm font-medium">Generated Meta Tags</label>
-            <pre className="mt-1 bg-gray-50 p-3 rounded border overflow-auto text-xs font-mono">
+            <pre className="mt-1 bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-xs font-mono">
               {generateMetaTags()}
             </pre>
           </div>

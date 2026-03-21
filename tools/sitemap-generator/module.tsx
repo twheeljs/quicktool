@@ -51,7 +51,7 @@ function Example() {
   return (
     <div>
       <h3 className="text-base font-semibold">Example sitemap.xml</h3>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto text-xs">{`<?xml version="1.0" encoding="UTF-8"?>
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-xs">{`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://example.com/</loc>

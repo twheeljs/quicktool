@@ -65,13 +65,13 @@ function Example() {
     <div className="space-y-4">
       <div>
         <h3 className="text-base font-semibold">Example 1: Chrome on macOS</h3>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36`}</pre>
-        <p className="text-sm text-gray-700">Browser: Chrome, OS: macOS, Device: Desktop.</p>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36`}</pre>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Browser: Chrome, OS: macOS, Device: Desktop.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: Mobile Safari on iPhone</h3>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`Mozilla/5.0 (iPhone; CPU iPhone OS 17_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Mobile/15E148 Safari/604.1`}</pre>
-        <p className="text-sm text-gray-700">Browser: Safari, OS: iOS, Device: Mobile.</p>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`Mozilla/5.0 (iPhone; CPU iPhone OS 17_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Mobile/15E148 Safari/604.1`}</pre>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Browser: Safari, OS: iOS, Device: Mobile.</p>
       </div>
     </div>
   )

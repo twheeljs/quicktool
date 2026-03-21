@@ -52,7 +52,7 @@ function Example() {
     <div className="space-y-4">
       <div>
         <h3 className="text-base font-semibold">Example: Document Hash</h3>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`File: document.pdf
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`File: document.pdf
 MD5: d41d8cd98f00b204e9800998ecf8427e
 SHA-256: e3b0c44298fc1c149afbf4c8996fb924...`}</pre>
       </div>

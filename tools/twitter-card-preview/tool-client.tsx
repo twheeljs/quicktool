@@ -96,7 +96,7 @@ export function TwitterCardPreview() {
               placeholder="Enter title..."
               className="mt-1"
             />
-            <p className="text-xs text-gray-500 mt-1">{title.length} characters (max: 70)</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{title.length} characters (max: 70)</p>
           </div>
 
           <div>
@@ -107,7 +107,7 @@ export function TwitterCardPreview() {
               placeholder="Enter description..."
               className="mt-1 min-h-[80px]"
             />
-            <p className="text-xs text-gray-500 mt-1">{description.length} characters (max: 200)</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{description.length} characters (max: 200)</p>
           </div>
 
           <div>
@@ -118,7 +118,7 @@ export function TwitterCardPreview() {
               placeholder="https://example.com/image.jpg"
               className="mt-1"
             />
-            <p className="text-xs text-gray-500 mt-1">{cardType === 'summary_large_image' ? 'Recommended: 1200x600' : 'Recommended: 120x120'}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{cardType === 'summary_large_image' ? 'Recommended: 1200x600' : 'Recommended: 120x120'}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
@@ -157,16 +157,16 @@ export function TwitterCardPreview() {
                   />
                 </div>
               )}
-              <CardContent className="p-3 bg-gray-50">
-                <p className="text-xs text-gray-500">example.com</p>
+              <CardContent className="p-3 bg-gray-50 dark:bg-gray-800">
+                <p className="text-xs text-gray-500 dark:text-gray-400">example.com</p>
                 <h3 className="font-semibold text-sm mt-1 line-clamp-2">{title || 'Page Title'}</h3>
-                <p className="text-xs text-gray-600 mt-1 line-clamp-2">{description || 'Page description...'}</p>
+                <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 line-clamp-2">{description || 'Page description...'}</p>
               </CardContent>
             </Card>
           ) : (
             <Card className="border rounded-xl overflow-hidden max-w-[504px]">
-              <CardContent className="p-0 flex bg-gray-50">
-                <div className="w-[120px] h-[120px] flex-shrink-0 bg-gray-200">
+              <CardContent className="p-0 flex bg-gray-50 dark:bg-gray-800">
+                <div className="w-[120px] h-[120px] flex-shrink-0 bg-gray-200 dark:bg-gray-700">
                   {imageUrl && (
                     <img
                       src={imageUrl}
@@ -177,9 +177,9 @@ export function TwitterCardPreview() {
                   )}
                 </div>
                 <div className="p-3 flex-1">
-                  <p className="text-xs text-gray-500">example.com</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">example.com</p>
                   <h3 className="font-semibold text-sm mt-1 line-clamp-2">{title || 'Page Title'}</h3>
-                  <p className="text-xs text-gray-600 mt-1 line-clamp-2">{description || 'Page description...'}</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 line-clamp-2">{description || 'Page description...'}</p>
                 </div>
               </CardContent>
             </Card>
@@ -187,7 +187,7 @@ export function TwitterCardPreview() {
 
           <div>
             <label className="text-sm font-medium">Generated Meta Tags</label>
-            <pre className="mt-1 bg-gray-50 p-3 rounded border overflow-auto text-xs font-mono max-h-[200px]">
+            <pre className="mt-1 bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-xs font-mono max-h-[200px]">
               {generateMetaTags()}
             </pre>
           </div>

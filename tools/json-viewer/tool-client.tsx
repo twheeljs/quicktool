@@ -71,11 +71,11 @@ function getTypeColor(type: string): string {
     string: 'text-green-600 dark:text-green-400',
     number: 'text-blue-600 dark:text-blue-400',
     boolean: 'text-purple-600 dark:text-purple-400',
-    null: 'text-gray-500',
+    null: 'text-gray-500 dark:text-gray-400',
     array: 'text-orange-600 dark:text-orange-400',
     object: 'text-teal-600 dark:text-teal-400'
   }
-  return colors[type] || 'text-gray-700'
+  return colors[type] || 'text-gray-700 dark:text-gray-300'
 }
 
 // Syntax Highlighted Code View

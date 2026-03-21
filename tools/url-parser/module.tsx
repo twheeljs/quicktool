@@ -85,7 +85,7 @@ function Example() {
   "pathname": "/path",
   "params": { "a": "1", "b": ["2"] }
 }`}</pre>
-        <p className="text-sm text-gray-700">The tool extracts protocol, host, port, path, parameters, and fragment for quick inspection.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">The tool extracts protocol, host, port, path, parameters, and fragment for quick inspection.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: Decoding parameters</h3>
@@ -95,7 +95,7 @@ function Example() {
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`{
   "params": { "q": "hello world" }
 }`}</pre>
-        <p className="text-sm text-gray-700">Percent‑encoded values are converted to readable text.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Percent‑encoded values are converted to readable text.</p>
       </div>
     </div>
   )

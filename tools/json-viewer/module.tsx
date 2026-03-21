@@ -109,7 +109,7 @@ function Example() {
   ▶ "1": {2}
     "id": 2
     "name": "Bob"`}</pre>
-      <p className="text-sm text-gray-700">Tree view lets you navigate nested structures visually, expanding only what you need.</p>
+      <p className="text-sm text-gray-700 dark:text-gray-300">Tree view lets you navigate nested structures visually, expanding only what you need.</p>
 
       <h3 className="text-base font-semibold">Example 2: Table View</h3>
       <p>Input (array of objects):</p>
@@ -134,7 +134,7 @@ function Example() {
           </tbody>
         </table>
       </div>
-      <p className="text-sm text-gray-700">Table view is perfect for comparing objects in an array at a glance.</p>
+      <p className="text-sm text-gray-700 dark:text-gray-300">Table view is perfect for comparing objects in an array at a glance.</p>
 
       <h3 className="text-base font-semibold">Example 3: Error Detection</h3>
       <p>Input (invalid — trailing comma):</p>
@@ -143,7 +143,7 @@ function Example() {
   "count": 42,
 }`}</pre>
       <p>The error panel shows the exact location and suggests common fixes.</p>
-      <p className="text-sm text-gray-700">JSON does not allow trailing commas — remove the comma after <code>42</code> to fix.</p>
+      <p className="text-sm text-gray-700 dark:text-gray-300">JSON does not allow trailing commas — remove the comma after <code>42</code> to fix.</p>
     </div>
   )
 }

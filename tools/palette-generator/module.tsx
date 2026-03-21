@@ -80,7 +80,7 @@ Type: Complementary`}</pre>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`Primary: #3b82f6
 Complement: #f59e0b
 Light variations included`}</pre>
-        <p className="text-sm text-gray-700">Blue with its orange complement creates high contrast.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Blue with its orange complement creates high contrast.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: Analogous Palette</h3>
@@ -90,7 +90,7 @@ Type: Analogous`}</pre>
         <p>Output:</p>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`Colors: #06b6d4, #10b981, #84cc16
 Harmonious neighboring hues`}</pre>
-        <p className="text-sm text-gray-700">Cyan, green, and lime create a natural harmony.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Cyan, green, and lime create a natural harmony.</p>
       </div>
     </div>
   )

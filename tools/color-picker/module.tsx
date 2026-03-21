@@ -79,7 +79,7 @@ function Example() {
 RGB: rgb(59, 130, 246)
 HSL: hsl(217, 91%, 60%)
 CSS: #3b82f6`}</pre>
-        <p className="text-sm text-gray-700">Standard primary blue color with all format conversions.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Standard primary blue color with all format conversions.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: Custom Color</h3>
@@ -90,7 +90,7 @@ CSS: #3b82f6`}</pre>
 RGB: rgb(255, 107, 53)
 HSL: hsl(16, 100%, 60%)
 CSS: #ff6b35`}</pre>
-        <p className="text-sm text-gray-700">Orange color converted to all formats.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Orange color converted to all formats.</p>
       </div>
     </div>
   )

@@ -110,10 +110,10 @@ export function RedirectChecker() {
   }
 
   const getStatusColor = (status: number) => {
-    if (status >= 200 && status < 300) return 'text-green-600'
-    if (status >= 300 && status < 400) return 'text-blue-600'
-    if (status >= 400) return 'text-red-600'
-    return 'text-gray-600'
+    if (status >= 200 && status < 300) return 'text-green-600 dark:text-green-400'
+    if (status >= 300 && status < 400) return 'text-blue-600 dark:text-blue-400'
+    if (status >= 400) return 'text-red-600 dark:text-red-400'
+    return 'text-gray-600 dark:text-gray-400'
   }
 
   const redirectCount = result?.filter(r => [301, 302, 303, 307, 308].includes(r.status)).length || 0
@@ -138,7 +138,7 @@ export function RedirectChecker() {
       </div>
 
       {error && (
-        <div className="p-3 bg-red-50 text-red-700 rounded border text-sm">
+        <div className="p-3 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 rounded border text-sm">
           {error}
         </div>
       )}
@@ -149,13 +149,13 @@ export function RedirectChecker() {
             <Card>
               <CardContent className="pt-4 text-center">
                 <p className="text-2xl font-bold">{redirectCount}</p>
-                <p className="text-sm text-gray-500">Redirect Hops</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Redirect Hops</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="pt-4 text-center">
                 <p className="text-2xl font-bold">{result.length}</p>
-                <p className="text-sm text-gray-500">Total Steps</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Total Steps</p>
               </CardContent>
             </Card>
             <Card>
@@ -163,7 +163,7 @@ export function RedirectChecker() {
                 <p className={`text-2xl font-bold ${getStatusColor(result[result.length - 1].status)}`}>
                   {result[result.length - 1].status || 'N/A'}
                 </p>
-                <p className="text-sm text-gray-500">Final Status</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Final Status</p>
               </CardContent>
             </Card>
           </div>
@@ -174,7 +174,7 @@ export function RedirectChecker() {
               <div className="space-y-2">
                 {result.map((step, index) => (
                   <div key={index} className="flex items-start gap-2">
-                    <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center text-xs font-medium">
+                    <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-xs font-medium">
                       {index + 1}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -182,7 +182,7 @@ export function RedirectChecker() {
                         <span className={`font-mono text-sm font-medium ${getStatusColor(step.status)}`}>
                           {step.status || 'ERR'}
                         </span>
-                        <span className="text-xs text-gray-500">{step.statusText}</span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400">{step.statusText}</span>
                       </div>
                       <p className="text-sm font-mono truncate break-all">{step.url}</p>
                     </div>
@@ -210,21 +210,21 @@ export function RedirectChecker() {
         <CardContent className="pt-4">
           <h3 className="font-medium mb-2">HTTP Status Codes</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
-            <div className="p-2 bg-green-50 rounded">
-              <span className="font-medium text-green-700">2xx</span>
-              <p className="text-gray-600">Success</p>
+            <div className="p-2 bg-green-50 dark:bg-green-900/20 rounded">
+              <span className="font-medium text-green-700 dark:text-green-400">2xx</span>
+              <p className="text-gray-600 dark:text-gray-300">Success</p>
             </div>
-            <div className="p-2 bg-blue-50 rounded">
-              <span className="font-medium text-blue-700">301</span>
-              <p className="text-gray-600">Permanent Redirect</p>
+            <div className="p-2 bg-blue-50 dark:bg-blue-900/20 rounded">
+              <span className="font-medium text-blue-700 dark:text-blue-400">301</span>
+              <p className="text-gray-600 dark:text-gray-300">Permanent Redirect</p>
             </div>
-            <div className="p-2 bg-blue-50 rounded">
-              <span className="font-medium text-blue-700">302</span>
-              <p className="text-gray-600">Temporary Redirect</p>
+            <div className="p-2 bg-blue-50 dark:bg-blue-900/20 rounded">
+              <span className="font-medium text-blue-700 dark:text-blue-400">302</span>
+              <p className="text-gray-600 dark:text-gray-300">Temporary Redirect</p>
             </div>
-            <div className="p-2 bg-red-50 rounded">
-              <span className="font-medium text-red-700">4xx/5xx</span>
-              <p className="text-gray-600">Error</p>
+            <div className="p-2 bg-red-50 dark:bg-red-900/20 rounded">
+              <span className="font-medium text-red-700 dark:text-red-400">4xx/5xx</span>
+              <p className="text-gray-600 dark:text-gray-300">Error</p>
             </div>
           </div>
         </CardContent>
@@ -232,7 +232,7 @@ export function RedirectChecker() {
 
       <Card>
         <CardContent className="pt-4">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-600 dark:text-gray-300">
             <strong>Note:</strong> Due to browser security (CORS), this tool can only check URLs that allow cross-origin requests.
             For comprehensive redirect analysis, use server-side tools or browser developer tools.
           </p>

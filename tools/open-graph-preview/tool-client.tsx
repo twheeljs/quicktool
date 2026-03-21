@@ -88,7 +88,7 @@ export function OpenGraphPreview() {
               placeholder="Enter title..."
               className="mt-1"
             />
-            <p className="text-xs text-gray-500 mt-1">{title.length} characters (recommended: 40-60)</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{title.length} characters (recommended: 40-60)</p>
           </div>
 
           <div>
@@ -99,7 +99,7 @@ export function OpenGraphPreview() {
               placeholder="Enter description..."
               className="mt-1 min-h-[80px]"
             />
-            <p className="text-xs text-gray-500 mt-1">{description.length} characters (recommended: 150-200)</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{description.length} characters (recommended: 150-200)</p>
           </div>
 
           <div>
@@ -110,7 +110,7 @@ export function OpenGraphPreview() {
               placeholder="https://example.com/image.jpg"
               className="mt-1"
             />
-            <p className="text-xs text-gray-500 mt-1">Recommended: 1200x630 pixels</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Recommended: 1200x630 pixels</p>
           </div>
 
           <div>
@@ -147,16 +147,16 @@ export function OpenGraphPreview() {
                 />
               </div>
             )}
-            <CardContent className="p-3 bg-gray-50">
-              <p className="text-xs text-gray-500 uppercase">{displayUrl}</p>
+            <CardContent className="p-3 bg-gray-50 dark:bg-gray-800">
+              <p className="text-xs text-gray-500 dark:text-gray-400 uppercase">{displayUrl}</p>
               <h3 className="font-semibold text-sm mt-1 line-clamp-2">{title || 'Page Title'}</h3>
-              <p className="text-xs text-gray-600 mt-1 line-clamp-2">{description || 'Page description...'}</p>
+              <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 line-clamp-2">{description || 'Page description...'}</p>
             </CardContent>
           </Card>
 
           <div>
             <label className="text-sm font-medium">Generated Meta Tags</label>
-            <pre className="mt-1 bg-gray-50 p-3 rounded border overflow-auto text-xs font-mono max-h-[200px]">
+            <pre className="mt-1 bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-xs font-mono max-h-[200px]">
               {generateMetaTags()}
             </pre>
           </div>

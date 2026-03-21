@@ -53,7 +53,7 @@ function Example() {
     <div className="space-y-4">
       <div>
         <h3 className="text-base font-semibold">Example</h3>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`Password: MySecurePassword!
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`Password: MySecurePassword!
 Algorithm: PBKDF2-SHA256
 Iterations: 100000
 Salt: Auto-generated`}</pre>

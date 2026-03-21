@@ -51,14 +51,14 @@ function Example() {
     <div>
       <h3 className="text-base font-semibold">Example</h3>
       <p>YAML:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto text-xs">{`name: QuickTool
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-xs">{`name: QuickTool
 version: 1.0
 features:
   - json
   - yaml
   - xml`}</pre>
       <p className="mt-2">JSON:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto text-xs">{`{
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-xs">{`{
   "name": "QuickTool",
   "version": 1,
   "features": ["json", "yaml", "xml"]

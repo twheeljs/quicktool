@@ -63,11 +63,11 @@ function Example() {
       <div>
         <h3 className="text-base font-semibold">Example: Password Hashing</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`Password: mySecurePassword123
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`Password: mySecurePassword123
 Cost: 10`}</pre>
         <p>Output:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`$2b$10$N9qP8WkX3mRtY5vB6hKjLmNpQrStUvWxYz...`}</pre>
-        <p className="text-sm text-gray-700">Bcrypt hash with embedded salt and cost factor.</p>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`$2b$10$N9qP8WkX3mRtY5vB6hKjLmNpQrStUvWxYz...`}</pre>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Bcrypt hash with embedded salt and cost factor.</p>
       </div>
     </div>
   )

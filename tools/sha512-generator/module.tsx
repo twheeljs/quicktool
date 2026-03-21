@@ -71,18 +71,18 @@ function Example() {
       <div>
         <h3 className="text-base font-semibold">Example 1: Simple Text</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`Hello World`}</pre>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`Hello World`}</pre>
         <p>Output:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`2c74fd17edafd80e8447b0d46741ee243b7eb74dd2149a0ab1b9246fb30382f27e853d8585719e0e67cbda0daa8145884eacf4c35bff1f6c9d9977e1e6d4a9d4`}</pre>
-        <p className="text-sm text-gray-700">SHA-512 produces a 128-character hex string.</p>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`2c74fd17edafd80e8447b0d46741ee243b7eb74dd2149a0ab1b9246fb30382f27e853d8585719e0e67cbda0daa8145884eacf4c35bff1f6c9d9977e1e6d4a9d4`}</pre>
+        <p className="text-sm text-gray-700 dark:text-gray-300">SHA-512 produces a 128-character hex string.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: Empty String</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`(empty string)`}</pre>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`(empty string)`}</pre>
         <p>Output:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e`}</pre>
-        <p className="text-sm text-gray-700">SHA-512 of empty string is a known constant.</p>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e`}</pre>
+        <p className="text-sm text-gray-700 dark:text-gray-300">SHA-512 of empty string is a known constant.</p>
       </div>
     </div>
   )

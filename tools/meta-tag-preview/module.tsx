@@ -52,10 +52,10 @@ function Example() {
     <div>
       <h3 className="text-base font-semibold">Example</h3>
       <p>Title:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`Best Coffee Shops in Seattle - Local Guide 2024`}</pre>
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`Best Coffee Shops in Seattle - Local Guide 2024`}</pre>
       <p>Description:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`Discover the top-rated coffee shops in Seattle. From cozy cafes to artisan roasters, find your perfect cup of coffee in the Emerald City.`}</pre>
-      <p className="mt-2 text-sm text-gray-700">This creates an optimized SERP snippet that fits within Google's display limits.</p>
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`Discover the top-rated coffee shops in Seattle. From cozy cafes to artisan roasters, find your perfect cup of coffee in the Emerald City.`}</pre>
+      <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">This creates an optimized SERP snippet that fits within Google's display limits.</p>
     </div>
   )
 }

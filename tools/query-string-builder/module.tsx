@@ -73,7 +73,7 @@ function Example() {
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`a = 1\nb = 2`}</pre>
         <p>Output:</p>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`?a=1&b=2`}</pre>
-        <p className="text-sm text-gray-700">Two rows produce a simple query string.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Two rows produce a simple query string.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: Repeated keys</h3>
@@ -81,7 +81,7 @@ function Example() {
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`tag = a\ntag = b`}</pre>
         <p>Output:</p>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`?tag=a&tag=b`}</pre>
-        <p className="text-sm text-gray-700">Repeated keys are appended to represent multi‑value parameters.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Repeated keys are appended to represent multi‑value parameters.</p>
       </div>
     </div>
   )

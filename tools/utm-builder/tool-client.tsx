@@ -142,7 +142,7 @@ export function UtmBuilder() {
                   placeholder="google, newsletter, facebook..."
                   className="mt-1"
                 />
-                <p className="text-xs text-gray-500 mt-1">Where is the traffic coming from?</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Where is the traffic coming from?</p>
               </div>
 
               <div>
@@ -153,7 +153,7 @@ export function UtmBuilder() {
                   placeholder="cpc, email, social..."
                   className="mt-1"
                 />
-                <p className="text-xs text-gray-500 mt-1">What type of marketing medium?</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">What type of marketing medium?</p>
               </div>
 
               <div>
@@ -164,7 +164,7 @@ export function UtmBuilder() {
                   placeholder="summer_sale, product_launch..."
                   className="mt-1"
                 />
-                <p className="text-xs text-gray-500 mt-1">What is this campaign called?</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">What is this campaign called?</p>
               </div>
             </CardContent>
           </Card>
@@ -181,7 +181,7 @@ export function UtmBuilder() {
                   placeholder="running+shoes"
                   className="mt-1"
                 />
-                <p className="text-xs text-gray-500 mt-1">Keywords for paid search</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Keywords for paid search</p>
               </div>
 
               <div>
@@ -192,7 +192,7 @@ export function UtmBuilder() {
                   placeholder="button_a, hero_image..."
                   className="mt-1"
                 />
-                <p className="text-xs text-gray-500 mt-1">Differentiate ads or links</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Differentiate ads or links</p>
               </div>
             </CardContent>
           </Card>
@@ -202,7 +202,7 @@ export function UtmBuilder() {
           <Card>
             <CardContent className="pt-4">
               <h3 className="font-medium mb-2">Generated URL</h3>
-              <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm font-mono break-all max-h-[200px]">
+              <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm font-mono break-all max-h-[200px]">
                 {generatedUrl || 'https://example.com?utm_source=...'}
               </pre>
             </CardContent>
@@ -212,11 +212,11 @@ export function UtmBuilder() {
             <CardContent className="pt-4">
               <h3 className="font-medium mb-2">Parameter Breakdown</h3>
               <div className="space-y-1 text-sm font-mono">
-                {utm.source && <p><span className="text-gray-500">utm_source=</span>{utm.source}</p>}
-                {utm.medium && <p><span className="text-gray-500">utm_medium=</span>{utm.medium}</p>}
-                {utm.campaign && <p><span className="text-gray-500">utm_campaign=</span>{utm.campaign}</p>}
-                {utm.term && <p><span className="text-gray-500">utm_term=</span>{utm.term}</p>}
-                {utm.content && <p><span className="text-gray-500">utm_content=</span>{utm.content}</p>}
+                {utm.source && <p><span className="text-gray-500 dark:text-gray-400">utm_source=</span>{utm.source}</p>}
+                {utm.medium && <p><span className="text-gray-500 dark:text-gray-400">utm_medium=</span>{utm.medium}</p>}
+                {utm.campaign && <p><span className="text-gray-500 dark:text-gray-400">utm_campaign=</span>{utm.campaign}</p>}
+                {utm.term && <p><span className="text-gray-500 dark:text-gray-400">utm_term=</span>{utm.term}</p>}
+                {utm.content && <p><span className="text-gray-500 dark:text-gray-400">utm_content=</span>{utm.content}</p>}
               </div>
             </CardContent>
           </Card>
@@ -224,7 +224,7 @@ export function UtmBuilder() {
           <Card>
             <CardContent className="pt-4">
               <h3 className="font-medium mb-2">Naming Best Practices</h3>
-              <ul className="text-sm space-y-1 text-gray-600 list-disc pl-5">
+              <ul className="text-sm space-y-1 text-gray-600 dark:text-gray-300 list-disc pl-5">
                 <li>Use lowercase for consistency</li>
                 <li>Use underscores instead of spaces</li>
                 <li>Keep names short but descriptive</li>
@@ -238,15 +238,15 @@ export function UtmBuilder() {
             <CardContent className="pt-4">
               <h3 className="font-medium mb-2">Common Examples</h3>
               <div className="space-y-2 text-xs">
-                <div className="bg-gray-50 p-2 rounded">
+                <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded">
                   <p className="font-medium">Email Newsletter</p>
                   <p>source=newsletter | medium=email | campaign=monthly_digest</p>
                 </div>
-                <div className="bg-gray-50 p-2 rounded">
+                <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded">
                   <p className="font-medium">Google Ads</p>
                   <p>source=google | medium=cpc | campaign=brand_campaign</p>
                 </div>
-                <div className="bg-gray-50 p-2 rounded">
+                <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded">
                   <p className="font-medium">Social Post</p>
                   <p>source=facebook | medium=social | campaign=product_launch</p>
                 </div>

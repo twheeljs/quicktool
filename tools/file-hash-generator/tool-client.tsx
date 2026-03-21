@@ -59,7 +59,7 @@ export function FileHashGenerator() {
         className="border-2 border-dashed rounded-lg p-8 text-center cursor-pointer hover:border-gray-400 transition-colors"
         onClick={() => fileInputRef.current?.click()}
       >
-        <p className="text-gray-600">
+        <p className="text-gray-600 dark:text-gray-300">
           {file ? `Selected: ${file.name}` : 'Click or drag file here to compute hashes'}
         </p>
         <p className="text-sm text-gray-400 mt-1">
@@ -69,7 +69,7 @@ export function FileHashGenerator() {
 
       {loading && (
         <div className="text-center py-4">
-          <p className="text-gray-600">Computing hashes...</p>
+          <p className="text-gray-600 dark:text-gray-300">Computing hashes...</p>
         </div>
       )}
 
@@ -77,9 +77,9 @@ export function FileHashGenerator() {
         <Card>
           <CardContent className="pt-4 space-y-3">
             {hashes.map(({ algorithm, hash }) => (
-              <div key={algorithm} className="flex items-start justify-between gap-4 bg-gray-50 p-3 rounded">
+              <div key={algorithm} className="flex items-start justify-between gap-4 bg-gray-50 dark:bg-gray-800 p-3 rounded">
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-gray-600">{algorithm}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-300">{algorithm}</p>
                   <p className="font-mono text-sm break-all">{hash}</p>
                 </div>
                 <Button size="sm" variant="outline" onClick={() => copyHash(hash)}>

@@ -154,7 +154,7 @@ export function CsvToExcel() {
           <Checkbox checked={hasHeader} onCheckedChange={(checked) => setHasHeader(!!checked)} />
           First row contains headers
         </label>
-        <div className="text-gray-500">
+        <div className="text-gray-500 dark:text-gray-400">
           {rowCount} rows x {colCount} columns
         </div>
       </div>
@@ -176,7 +176,7 @@ export function CsvToExcel() {
             <CardContent className="p-0">
               <div className="overflow-auto max-h-[300px]">
                 <table className="w-full text-sm">
-                  <thead className="sticky top-0 bg-gray-50">
+                  <thead className="sticky top-0 bg-gray-50 dark:bg-gray-800">
                     <tr>
                       {parsedData.headers.map((h, i) => (
                         <th key={i} className="px-3 py-2 text-left font-medium border-b">
@@ -198,7 +198,7 @@ export function CsvToExcel() {
                   </tbody>
                 </table>
                 {parsedData.rows.length > 100 && (
-                  <p className="p-2 text-center text-gray-500 text-xs">
+                  <p className="p-2 text-center text-gray-500 dark:text-gray-400 text-xs">
                     Showing first 100 rows of {parsedData.rows.length}
                   </p>
                 )}

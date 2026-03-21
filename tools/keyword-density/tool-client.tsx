@@ -91,7 +91,7 @@ export function KeywordDensity() {
 
   const densityStatus = () => {
     const density = parseFloat(analysis.targetDensity)
-    if (density === 0) return { color: 'text-gray-500', text: 'Enter a keyword to check density' }
+    if (density === 0) return { color: 'text-gray-500 dark:text-gray-400', text: 'Enter a keyword to check density' }
     if (density < 1) return { color: 'text-yellow-600', text: 'Low density - consider using keyword more' }
     if (density <= 3) return { color: 'text-green-600', text: 'Optimal density range (1-3%)' }
     return { color: 'text-red-600', text: 'High density - may appear as keyword stuffing' }
@@ -141,7 +141,7 @@ export function KeywordDensity() {
               <div className="grid grid-cols-2 gap-4 text-center">
                 <div>
                   <p className="text-2xl font-bold">{analysis.totalWords}</p>
-                  <p className="text-sm text-gray-500">Total Words</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Total Words</p>
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{analysis.uniqueWords}</p>
@@ -177,7 +177,7 @@ export function KeywordDensity() {
                 {analysis.sortedWords.map(([word, count]) => (
                   <div key={word} className="flex justify-between text-sm">
                     <span className="font-mono">{word}</span>
-                    <span className="text-gray-500">{count} ({((count / analysis.totalWords) * 100).toFixed(1)}%)</span>
+                    <span className="text-gray-500 dark:text-gray-400">{count} ({((count / analysis.totalWords) * 100).toFixed(1)}%)</span>
                   </div>
                 ))}
               </div>
@@ -191,7 +191,7 @@ export function KeywordDensity() {
                 {analysis.topTwoWordPhrases.map(([phrase, count]) => (
                   <div key={phrase} className="flex justify-between text-sm">
                     <span className="font-mono">{phrase}</span>
-                    <span className="text-gray-500">{count}</span>
+                    <span className="text-gray-500 dark:text-gray-400">{count}</span>
                   </div>
                 ))}
               </div>

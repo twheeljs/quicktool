@@ -21,7 +21,7 @@ function Description() {
 
 function HowTo() { return (<div><ol className="list-decimal pl-5"><li>Enter H, S, and L values.</li><li>Copy the RGB string.</li><li>Use “Sample” to try a demo.</li></ol></div>) }
 
-function Example() { return (<div><h3 className="text-base font-semibold">Example</h3><pre className="bg-gray-50 p-3 rounded border overflow-auto">{`hsl(220, 60%, 50%) → rgb(51, 102, 255)`}</pre></div>) }
+function Example() { return (<div><h3 className="text-base font-semibold">Example</h3><pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`hsl(220, 60%, 50%) → rgb(51, 102, 255)`}</pre></div>) }
 
 function FAQ() { return (<div className="space-y-3"><div><p><strong>Ranges?</strong></p><p>Hue 0–360; Saturation/Lightness 0–100.</p></div></div>) }
 

@@ -50,9 +50,9 @@ function Example() {
     <div>
       <h3 className="text-base font-semibold">Example</h3>
       <p>Content:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`Coffee is one of the most popular beverages worldwide. Many people enjoy coffee
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`Coffee is one of the most popular beverages worldwide. Many people enjoy coffee
 in the morning. Coffee shops are found on almost every corner.`}</pre>
-      <p className="mt-2 text-sm text-gray-700">The tool identifies that "coffee" appears 3 times with a density of 6%, which is within optimal range (1-3%).</p>
+      <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">The tool identifies that "coffee" appears 3 times with a density of 6%, which is within optimal range (1-3%).</p>
     </div>
   )
 }

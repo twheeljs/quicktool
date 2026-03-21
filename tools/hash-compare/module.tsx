@@ -71,20 +71,20 @@ function Example() {
       <div>
         <h3 className="text-base font-semibold">Example 1: Matching Hashes</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`Hash 1: a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`Hash 1: a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e
 Hash 2: A591A6D40BF420404A011733CFB7B190D62C65BF0BCDA32B57B277D9AD9F146E`}</pre>
         <p>Output:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm text-green-600">{`✓ HASHES MATCH`}</pre>
-        <p className="text-sm text-gray-700">Case differences are ignored in comparison.</p>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm text-green-600 dark:text-green-400">{`✓ HASHES MATCH`}</pre>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Case differences are ignored in comparison.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: Mismatching Hashes</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm">{`Hash 1: a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm">{`Hash 1: a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e
 Hash 2: a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146f`}</pre>
         <p>Output:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto text-sm text-red-600">{`✗ HASHES DO NOT MATCH`}</pre>
-        <p className="text-sm text-gray-700">Even a single character difference causes mismatch.</p>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-sm text-red-600 dark:text-red-400">{`✗ HASHES DO NOT MATCH`}</pre>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Even a single character difference causes mismatch.</p>
       </div>
     </div>
   )

@@ -52,13 +52,13 @@ function Example() {
     <div>
       <h3 className="text-base font-semibold">Example</h3>
       <p>Markdown:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto text-xs">{`# Heading
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-xs">{`# Heading
 This is **bold** and *italic* text.
 
 - List item 1
 - List item 2`}</pre>
       <p className="mt-2">HTML:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto text-xs">{`<h1>Heading</h1>
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-xs">{`<h1>Heading</h1>
 <p>This is <strong>bold</strong> and <em>italic</em> text.</p>
 <ul>
 <li>List item 1</li>

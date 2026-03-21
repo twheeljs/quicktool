@@ -42,7 +42,7 @@ function HowTo() {
         <li>View the redirect chain and status codes.</li>
         <li>See the final destination URL.</li>
       </ol>
-      <p className="mt-2 text-sm text-gray-600">Note: Due to browser security restrictions, some redirects may not be traceable. Use a server-side tool for complete analysis.</p>
+      <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">Note: Due to browser security restrictions, some redirects may not be traceable. Use a server-side tool for complete analysis.</p>
     </div>
   )
 }
@@ -51,7 +51,7 @@ function Example() {
   return (
     <div>
       <h3 className="text-base font-semibold">Example Result</h3>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto text-xs">{`Redirect Chain:
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto text-xs">{`Redirect Chain:
 1. http://example.com/old (301)
    |
 2. https://example.com/old (301)

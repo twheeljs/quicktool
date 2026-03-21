@@ -181,12 +181,12 @@ export function UnitConverter() {
               <div
                 key={unit}
                 className={`flex items-center justify-between p-3 rounded border ${
-                  unit === fromUnit ? 'bg-blue-50 border-blue-200' : 'bg-gray-50'
+                  unit === fromUnit ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800' : 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700'
                 }`}
               >
                 <div>
                   <p className="font-medium">{formatValue(convertedValue)}</p>
-                  <p className="text-xs text-gray-500">{name} ({unit})</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">{name} ({unit})</p>
                 </div>
                 <Button
                   variant="ghost"
@@ -204,7 +204,7 @@ export function UnitConverter() {
       <Card>
         <CardContent className="pt-4">
           <h3 className="font-medium mb-2">Quick Reference</h3>
-          <div className="text-sm text-gray-600 space-y-1">
+          <div className="text-sm text-gray-600 dark:text-gray-300 space-y-1">
             {category === 'length' && (
               <>
                 <p>1 inch = 2.54 cm</p>

@@ -66,7 +66,7 @@ export function ChecksumGenerator() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="text-sm text-gray-600 block mb-1">Input Data</label>
+          <label className="text-sm text-gray-600 dark:text-gray-300 block mb-1">Input Data</label>
           <Textarea
             className="min-h-[150px]"
             value={input}
@@ -76,8 +76,8 @@ export function ChecksumGenerator() {
         </div>
         <Card>
           <CardContent className="pt-4">
-            <label className="text-sm text-gray-600 block mb-1">Checksum</label>
-            <div className="bg-gray-50 p-3 rounded border min-h-[150px] flex items-center">
+            <label className="text-sm text-gray-600 dark:text-gray-300 block mb-1">Checksum</label>
+            <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 min-h-[150px] flex items-center">
               <pre className="font-mono text-lg">{checksum || 'Enter data to generate checksum'}</pre>
             </div>
             <Button

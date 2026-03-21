@@ -72,12 +72,12 @@ function Example() {
       <div>
         <h3 className="text-base font-semibold">Example 1: Every 5 minutes</h3>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`*/5 * * * *`}</pre>
-        <p className="text-sm text-gray-700">The minute field steps by 5; other fields match every value.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">The minute field steps by 5; other fields match every value.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: Weekdays at 09:00</h3>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`0 9 * * 1-5`}</pre>
-        <p className="text-sm text-gray-700">Runs Monday through Friday at 9 AM.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Runs Monday through Friday at 9 AM.</p>
       </div>
     </div>
   )

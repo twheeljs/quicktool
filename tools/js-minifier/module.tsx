@@ -65,9 +65,9 @@ function Example() {
       <div>
         <h3 className="text-base font-semibold">Example: Remove comments</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`// comment\nfunction add(a, b) {\n  /* sum two numbers */\n  return a + b;\n}`}</pre>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`// comment\nfunction add(a, b) {\n  /* sum two numbers */\n  return a + b;\n}`}</pre>
         <p>Output:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`function add(a,b){return a+b}`}</pre>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`function add(a,b){return a+b}`}</pre>
       </div>
     </div>
   )

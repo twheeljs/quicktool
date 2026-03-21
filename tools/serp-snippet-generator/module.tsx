@@ -53,9 +53,9 @@ function Example() {
       <h3 className="text-base font-semibold">Example</h3>
       <p>Keyword: "best coffee beans"</p>
       <p>Title:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`Best Coffee Beans 2024: Top Picks for Every Taste`}</pre>
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`Best Coffee Beans 2024: Top Picks for Every Taste`}</pre>
       <p>Description:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`Discover the best coffee beans for espresso, pour-over, and cold brew. Expert reviews and buying guide to help you find your perfect roast.`}</pre>
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`Discover the best coffee beans for espresso, pour-over, and cold brew. Expert reviews and buying guide to help you find your perfect roast.`}</pre>
     </div>
   )
 }
