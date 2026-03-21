@@ -9,9 +9,10 @@ export function ToolSection({ id, title, children, prose = true }: { id?: string
           {title}
         </a>
       </h2>
+      {/* <div>{children}</div> */}
       {prose ? (
         <div className="rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-4">
-          <div className="prose prose-sm max-w-none text-gray-800 dark:text-gray-300">
+          <div className="prose prose-sm max-w-none dark:prose-invert">
             {children}
           </div>
         </div>

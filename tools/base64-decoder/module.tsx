@@ -85,7 +85,7 @@ function Example() {
       <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`SGVsbG8gV29ybGQh`}</pre>
       <p>Output:</p>
       <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`Hello World!`}</pre>
-      <p className="text-sm text-gray-700">A straightforward Base64 string is decoded to readable text.</p>
+      <p className="text-sm text-gray-700 dark:text-gray-300">A straightforward Base64 string is decoded to readable text.</p>
 
       <h3 className="text-base font-semibold">Example 2: Decoding JSON then viewing</h3>
       <p>Input (Base64‑encoded JSON):</p>

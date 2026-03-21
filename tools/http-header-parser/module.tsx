@@ -79,7 +79,7 @@ function Example() {
   { "name": "content-type", "value": "application/json" },
   { "name": "cache-control", "value": "no-cache" }
 ]`}</pre>
-        <p className="text-sm text-gray-700">Lowercasing is enabled, so names are normalized for comparisons.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Lowercasing is enabled, so names are normalized for comparisons.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: Merge duplicates</h3>
@@ -89,7 +89,7 @@ function Example() {
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`[
   { "name": "accept", "value": "text/html, application/json" }
 ]`}</pre>
-        <p className="text-sm text-gray-700">Duplicate names are collapsed into a single comma‑separated value.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Duplicate names are collapsed into a single comma‑separated value.</p>
       </div>
     </div>
   )

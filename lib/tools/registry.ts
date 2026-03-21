@@ -508,6 +508,339 @@ export const tools: ToolRegistryItem[] = [
     category: 'data',
     keywords: ['temperature', 'convert', 'celsius'],
     importPath: '@/tools/temperature-converter/module'
+  },
+  // Color Tools
+  {
+    slug: 'color-picker',
+    name: 'Color Picker',
+    description: 'Pick colors and get HEX, RGB, HSL values',
+    category: 'color',
+    keywords: ['color', 'picker', 'hex'],
+    importPath: '@/tools/color-picker/module'
+  },
+  {
+    slug: 'gradient-generator',
+    name: 'Gradient Generator',
+    description: 'Create CSS gradients visually',
+    category: 'color',
+    keywords: ['gradient', 'css', 'background'],
+    importPath: '@/tools/gradient-generator/module'
+  },
+  {
+    slug: 'palette-generator',
+    name: 'Palette Generator',
+    description: 'Generate color palettes from a base color',
+    category: 'color',
+    keywords: ['palette', 'color', 'scheme'],
+    importPath: '@/tools/palette-generator/module'
+  },
+  {
+    slug: 'css-color-generator',
+    name: 'CSS Color Generator',
+    description: 'Generate CSS color values in all formats',
+    category: 'color',
+    keywords: ['css', 'color', 'generator'],
+    importPath: '@/tools/css-color-generator/module'
+  },
+  // Crypto Tools
+  {
+    slug: 'md5-generator',
+    name: 'MD5 Generator',
+    description: 'Generate MD5 hash from text',
+    category: 'crypto',
+    keywords: ['md5', 'hash', 'generator'],
+    importPath: '@/tools/md5-generator/module'
+  },
+  {
+    slug: 'sha1-generator',
+    name: 'SHA-1 Generator',
+    description: 'Generate SHA-1 hash from text',
+    category: 'crypto',
+    keywords: ['sha1', 'hash', 'generator'],
+    importPath: '@/tools/sha1-generator/module'
+  },
+  {
+    slug: 'sha256-generator',
+    name: 'SHA-256 Generator',
+    description: 'Generate SHA-256 hash from text',
+    category: 'crypto',
+    keywords: ['sha256', 'hash', 'secure'],
+    importPath: '@/tools/sha256-generator/module'
+  },
+  {
+    slug: 'sha512-generator',
+    name: 'SHA-512 Generator',
+    description: 'Generate SHA-512 hash from text',
+    category: 'crypto',
+    keywords: ['sha512', 'hash', 'secure'],
+    importPath: '@/tools/sha512-generator/module'
+  },
+  {
+    slug: 'hash-compare',
+    name: 'Hash Compare',
+    description: 'Compare two hash values for equality',
+    category: 'crypto',
+    keywords: ['hash', 'compare', 'verify'],
+    importPath: '@/tools/hash-compare/module'
+  },
+  {
+    slug: 'bcrypt-generator',
+    name: 'Bcrypt Generator',
+    description: 'Generate secure bcrypt password hashes',
+    category: 'crypto',
+    keywords: ['bcrypt', 'password', 'secure'],
+    importPath: '@/tools/bcrypt-generator/module'
+  },
+  {
+    slug: 'hmac-generator',
+    name: 'HMAC Generator',
+    description: 'Generate HMAC signatures',
+    category: 'crypto',
+    keywords: ['hmac', 'signature', 'hash'],
+    importPath: '@/tools/hmac-generator/module'
+  },
+  {
+    slug: 'checksum-generator',
+    name: 'Checksum Generator',
+    description: 'Generate checksums for data verification',
+    category: 'crypto',
+    keywords: ['checksum', 'crc', 'verification'],
+    importPath: '@/tools/checksum-generator/module'
+  },
+  {
+    slug: 'file-hash-generator',
+    name: 'File Hash Generator',
+    description: 'Generate hash values for files',
+    category: 'crypto',
+    keywords: ['file', 'hash', 'checksum'],
+    importPath: '@/tools/file-hash-generator/module'
+  },
+  {
+    slug: 'password-hash',
+    name: 'Password Hash Generator',
+    description: 'Generate secure password hashes with salt',
+    category: 'crypto',
+    keywords: ['password', 'hash', 'salt'],
+    importPath: '@/tools/password-hash/module'
+  },
+  // SEO Tools
+  {
+    slug: 'meta-tag-preview',
+    name: 'Meta Tag Preview',
+    description: 'Preview how your page appears in search results',
+    category: 'seo',
+    keywords: ['meta', 'preview', 'serp'],
+    importPath: '@/tools/meta-tag-preview/module'
+  },
+  {
+    slug: 'open-graph-preview',
+    name: 'Open Graph Preview',
+    description: 'Preview Open Graph tags for social sharing',
+    category: 'seo',
+    keywords: ['opengraph', 'preview', 'social'],
+    importPath: '@/tools/open-graph-preview/module'
+  },
+  {
+    slug: 'twitter-card-preview',
+    name: 'Twitter Card Preview',
+    description: 'Preview Twitter card appearance',
+    category: 'seo',
+    keywords: ['twitter', 'card', 'preview'],
+    importPath: '@/tools/twitter-card-preview/module'
+  },
+  {
+    slug: 'keyword-density',
+    name: 'Keyword Density Checker',
+    description: 'Check keyword density in your content',
+    category: 'seo',
+    keywords: ['keyword', 'density', 'seo'],
+    importPath: '@/tools/keyword-density/module'
+  },
+  {
+    slug: 'serp-snippet-generator',
+    name: 'SERP Snippet Generator',
+    description: 'Generate SEO-optimized SERP snippets',
+    category: 'seo',
+    keywords: ['serp', 'snippet', 'seo'],
+    importPath: '@/tools/serp-snippet-generator/module'
+  },
+  {
+    slug: 'robots-txt-generator',
+    name: 'Robots.txt Generator',
+    description: 'Generate robots.txt for your website',
+    category: 'seo',
+    keywords: ['robots', 'txt', 'crawler'],
+    importPath: '@/tools/robots-txt-generator/module'
+  },
+  {
+    slug: 'sitemap-generator',
+    name: 'Sitemap Generator',
+    description: 'Generate XML sitemaps for SEO',
+    category: 'seo',
+    keywords: ['sitemap', 'xml', 'seo'],
+    importPath: '@/tools/sitemap-generator/module'
+  },
+  {
+    slug: 'canonical-tag-generator',
+    name: 'Canonical Tag Generator',
+    description: 'Generate canonical tags for duplicate content',
+    category: 'seo',
+    keywords: ['canonical', 'tag', 'seo'],
+    importPath: '@/tools/canonical-tag-generator/module'
+  },
+  {
+    slug: 'utm-builder',
+    name: 'UTM Builder',
+    description: 'Build UTM tracking URLs',
+    category: 'seo',
+    keywords: ['utm', 'tracking', 'url'],
+    importPath: '@/tools/utm-builder/module'
+  },
+  {
+    slug: 'redirect-checker',
+    name: 'Redirect Checker',
+    description: 'Check URL redirects and status codes',
+    category: 'seo',
+    keywords: ['redirect', 'url', 'status'],
+    importPath: '@/tools/redirect-checker/module'
+  },
+  // Data Conversion Tools
+  {
+    slug: 'csv-to-excel',
+    name: 'CSV to Excel',
+    description: 'Convert CSV to Excel format',
+    category: 'data',
+    keywords: ['csv', 'excel', 'convert'],
+    importPath: '@/tools/csv-to-excel/module'
+  },
+  {
+    slug: 'excel-to-csv',
+    name: 'Excel to CSV',
+    description: 'Convert Excel to CSV format',
+    category: 'data',
+    keywords: ['excel', 'csv', 'convert'],
+    importPath: '@/tools/excel-to-csv/module'
+  },
+  {
+    slug: 'markdown-to-html',
+    name: 'Markdown to HTML',
+    description: 'Convert Markdown to HTML',
+    category: 'data',
+    keywords: ['markdown', 'html', 'convert'],
+    importPath: '@/tools/markdown-to-html/module'
+  },
+  {
+    slug: 'html-to-markdown',
+    name: 'HTML to Markdown',
+    description: 'Convert HTML to Markdown',
+    category: 'data',
+    keywords: ['html', 'markdown', 'convert'],
+    importPath: '@/tools/html-to-markdown/module'
+  },
+  {
+    slug: 'yaml-to-json',
+    name: 'YAML to JSON',
+    description: 'Convert YAML to JSON format',
+    category: 'data',
+    keywords: ['yaml', 'json', 'convert'],
+    importPath: '@/tools/yaml-to-json/module'
+  },
+  {
+    slug: 'json-to-yaml',
+    name: 'JSON to YAML',
+    description: 'Convert JSON to YAML format',
+    category: 'data',
+    keywords: ['json', 'yaml', 'convert'],
+    importPath: '@/tools/json-to-yaml/module'
+  },
+  {
+    slug: 'unit-converter',
+    name: 'Unit Converter',
+    description: 'Convert between measurement units',
+    category: 'data',
+    keywords: ['unit', 'convert', 'measurement'],
+    importPath: '@/tools/unit-converter/module'
+  },
+  // Image Tools
+  {
+    slug: 'image-resizer',
+    name: 'Image Resizer',
+    description: 'Resize images to custom dimensions',
+    category: 'image',
+    keywords: ['image', 'resize', 'scale'],
+    importPath: '@/tools/image-resizer/module'
+  },
+  {
+    slug: 'image-compressor',
+    name: 'Image Compressor',
+    description: 'Compress images to reduce file size',
+    category: 'image',
+    keywords: ['image', 'compress', 'optimize'],
+    importPath: '@/tools/image-compressor/module'
+  },
+  {
+    slug: 'image-format-converter',
+    name: 'Image Format Converter',
+    description: 'Convert images between formats',
+    category: 'image',
+    keywords: ['image', 'convert', 'format'],
+    importPath: '@/tools/image-format-converter/module'
+  },
+  {
+    slug: 'png-to-jpg',
+    name: 'PNG to JPG',
+    description: 'Convert PNG images to JPG format',
+    category: 'image',
+    keywords: ['png', 'jpg', 'convert'],
+    importPath: '@/tools/png-to-jpg/module'
+  },
+  {
+    slug: 'jpg-to-png',
+    name: 'JPG to PNG',
+    description: 'Convert JPG images to PNG format',
+    category: 'image',
+    keywords: ['jpg', 'png', 'convert'],
+    importPath: '@/tools/jpg-to-png/module'
+  },
+  {
+    slug: 'image-cropper',
+    name: 'Image Cropper',
+    description: 'Crop images to custom dimensions',
+    category: 'image',
+    keywords: ['image', 'crop', 'cut'],
+    importPath: '@/tools/image-cropper/module'
+  },
+  {
+    slug: 'image-rotator',
+    name: 'Image Rotator',
+    description: 'Rotate images by any angle',
+    category: 'image',
+    keywords: ['image', 'rotate', 'flip'],
+    importPath: '@/tools/image-rotator/module'
+  },
+  {
+    slug: 'image-metadata-viewer',
+    name: 'Image Metadata Viewer',
+    description: 'View EXIF and other image metadata',
+    category: 'image',
+    keywords: ['image', 'metadata', 'exif'],
+    importPath: '@/tools/image-metadata-viewer/module'
+  },
+  {
+    slug: 'blur-image',
+    name: 'Blur Image',
+    description: 'Apply blur effect to images',
+    category: 'image',
+    keywords: ['image', 'blur', 'effect'],
+    importPath: '@/tools/blur-image/module'
+  },
+  {
+    slug: 'grayscale-image',
+    name: 'Grayscale Image',
+    description: 'Convert images to grayscale',
+    category: 'image',
+    keywords: ['image', 'grayscale', 'black and white'],
+    importPath: '@/tools/grayscale-image/module'
   }
 ]
 

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { cache } from 'react'
 import { loadToolModule } from '@/lib/tools/loaders'
 import { getToolBySlug } from '@/lib/tools/registry'
 import { toolMetadata, siteUrl } from '@/lib/seo'
@@ -7,19 +8,23 @@ import { ToolSection } from '@/components/ToolSection'
 
 type Props = { children: React.ReactNode; params: { slug: string } }
 
+// Cache the module load per request to avoid duplicate loads between generateMetadata and layout
+const cachedLoadToolModule = cache(loadToolModule)
+const cachedGetToolBySlug = cache(getToolBySlug)
+
 export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const item = getToolBySlug(params.slug)
+  const item = cachedGetToolBySlug(params.slug)
   if (!item) return {}
-  const mod = await loadToolModule(params.slug)
+  const mod = await cachedLoadToolModule(params.slug)
   if (!mod) return {}
   const meta = mod.getMetadata()
   return toolMetadata(meta)
 }
 
 export default async function ToolSegmentLayout({ children, params }: Props) {
-  const item = getToolBySlug(params.slug)
+  const item = cachedGetToolBySlug(params.slug)
   if (!item) notFound()
-  const mod = await loadToolModule(params.slug)
+  const mod = await cachedLoadToolModule(params.slug)
   if (!mod) notFound()
 
   const { Description, HowTo, Example, FAQ, Related, getMetadata } = mod

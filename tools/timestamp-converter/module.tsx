@@ -45,9 +45,9 @@ function Example() {
     <div>
       <h3 className="text-base font-semibold">Example</h3>
       <p>Epoch → ISO:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`1700000000 -> 2023-11-14T22:13:20.000Z`}</pre>
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`1700000000 -> 2023-11-14T22:13:20.000Z`}</pre>
       <p>ISO → Epoch:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`2023-11-14T22:13:20.000Z -> 1700000000`}</pre>
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`2023-11-14T22:13:20.000Z -> 1700000000`}</pre>
     </div>
   )
 }

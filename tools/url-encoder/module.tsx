@@ -54,9 +54,9 @@ function Example() {
       <div>
         <h3 className="text-base font-semibold">Example: Text with spaces</h3>
         <p>Input:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`name=John Doe & city=New York`}</pre>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`name=John Doe & city=New York`}</pre>
         <p>Output:</p>
-        <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`name%3DJohn%20Doe%20%26%20city%3DNew%20York`}</pre>
+        <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`name%3DJohn%20Doe%20%26%20city%3DNew%20York`}</pre>
       </div>
     </div>
   )

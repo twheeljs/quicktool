@@ -68,13 +68,13 @@ Status values:
 | UUID Generator            | uuid-generator          | live    |
 | Timestamp Converter       | timestamp-converter     | live    |
 | Password Generator        | password-generator      | live    |
-| Random Number Generator   | random-number-generator | planned |
+| Random Number Generator   | random-number-generator | live    |
 | JWT Decoder               | jwt-decoder             | live    |
-| JWT Encoder               | jwt-encoder             | planned |
+| JWT Encoder               | jwt-encoder             | live    |
 | Regex Tester              | regex-tester            | live    |
-| Regex Generator           | regex-generator         | planned |
-| Cron Expression Generator | cron-generator          | planned |
-| Cron Parser               | cron-parser             | planned |
+| Regex Generator           | regex-generator         | live    |
+| Cron Expression Generator | cron-generator          | live    |
+| Cron Parser               | cron-parser             | live    |
 | Text Diff                 | text-diff               | live    |
 | Random String Generator   | random-string-generator | live    |
 | Markdown Preview          | markdown-preview        | live    |
@@ -85,18 +85,18 @@ Status values:
 
 | Tool                 | Slug                 | Status  |
 | -------------------- | -------------------- | ------- |
-| User Agent Parser    | user-agent-parser    | planned |
-| HTTP Header Parser   | http-header-parser   | planned |
-| URL Parser           | url-parser           | planned |
-| Query String Parser  | query-string-parser  | planned |
-| Query String Builder | query-string-builder | planned |
+| User Agent Parser    | user-agent-parser    | live    |
+| HTTP Header Parser   | http-header-parser   | live    |
+| URL Parser           | url-parser           | live    |
+| Query String Parser  | query-string-parser  | live    |
+| Query String Builder | query-string-builder | live    |
 | HTML Formatter       | html-formatter       | live    |
 | CSS Formatter        | css-formatter        | live    |
 | JS Formatter         | js-formatter         | live    |
-| HTML Minifier        | html-minifier        | planned |
-| CSS Minifier         | css-minifier         | planned |
-| JS Minifier          | js-minifier          | planned |
-| Meta Tag Generator   | meta-tag-generator   | planned |
+| HTML Minifier        | html-minifier        | live    |
+| CSS Minifier         | css-minifier         | live    |
+| JS Minifier          | js-minifier          | live    |
+| Meta Tag Generator   | meta-tag-generator   | live    |
 
 ---
 
@@ -104,16 +104,16 @@ Status values:
 
 | Tool                   | Slug                   | Status  |
 | ---------------------- | ---------------------- | ------- |
-| Image Resizer          | image-resizer          | planned |
-| Image Compressor       | image-compressor       | planned |
-| Image Format Converter | image-format-converter | planned |
-| PNG to JPG             | png-to-jpg             | planned |
-| JPG to PNG             | jpg-to-png             | planned |
-| Image Cropper          | image-cropper          | planned |
-| Image Rotator          | image-rotator          | planned |
-| Image Metadata Viewer  | image-metadata-viewer  | planned |
-| Blur Image             | blur-image             | planned |
-| Grayscale Image        | grayscale-image        | planned |
+| Image Resizer          | image-resizer          | live    |
+| Image Compressor       | image-compressor       | live    |
+| Image Format Converter | image-format-converter | live    |
+| PNG to JPG             | png-to-jpg             | live    |
+| JPG to PNG             | jpg-to-png             | live    |
+| Image Cropper          | image-cropper          | live    |
+| Image Rotator          | image-rotator          | live    |
+| Image Metadata Viewer  | image-metadata-viewer  | live    |
+| Blur Image             | blur-image             | live    |
+| Grayscale Image        | grayscale-image        | live    |
 
 ---
 
@@ -121,16 +121,16 @@ Status values:
 
 | Tool                    | Slug                   | Status  |
 | ----------------------- | ---------------------- | ------- |
-| HEX to RGB              | hex-to-rgb             | planned |
-| RGB to HEX              | rgb-to-hex             | planned |
-| Color Picker            | color-picker           | planned |
-| Gradient Generator      | gradient-generator     | planned |
-| Color Palette Generator | palette-generator      | planned |
-| Contrast Checker        | color-contrast-checker | planned |
-| HSL Converter           | hsl-converter          | planned |
-| RGBA Converter          | rgba-converter         | planned |
-| Random Color Generator  | random-color           | planned |
-| CSS Color Generator     | css-color-generator    | planned |
+| HEX to RGB              | hex-to-rgb             | live    |
+| RGB to HEX              | rgb-to-hex             | live    |
+| Color Picker            | color-picker           | live    |
+| Gradient Generator      | gradient-generator     | live    |
+| Color Palette Generator | palette-generator      | live    |
+| Contrast Checker        | color-contrast-checker | live    |
+| HSL Converter           | hsl-converter          | live    |
+| RGBA Converter          | rgba-converter         | live    |
+| Random Color Generator  | random-color           | live    |
+| CSS Color Generator     | css-color-generator    | live    |
 
 ---
 
@@ -138,16 +138,16 @@ Status values:
 
 | Tool                    | Slug                | Status  |
 | ----------------------- | ------------------- | ------- |
-| MD5 Generator           | md5-generator       | planned |
-| SHA1 Generator          | sha1-generator      | planned |
-| SHA256 Generator        | sha256-generator    | planned |
-| SHA512 Generator        | sha512-generator    | planned |
-| Hash Compare            | hash-compare        | planned |
-| Bcrypt Generator        | bcrypt-generator    | planned |
-| HMAC Generator          | hmac-generator      | planned |
-| Checksum Generator      | checksum-generator  | planned |
-| File Hash Generator     | file-hash-generator | planned |
-| Password Hash Generator | password-hash       | planned |
+| MD5 Generator           | md5-generator       | live    |
+| SHA1 Generator          | sha1-generator      | live    |
+| SHA256 Generator        | sha256-generator    | live    |
+| SHA512 Generator        | sha512-generator    | live    |
+| Hash Compare            | hash-compare        | live    |
+| Bcrypt Generator        | bcrypt-generator    | live    |
+| HMAC Generator          | hmac-generator      | live    |
+| Checksum Generator      | checksum-generator  | live    |
+| File Hash Generator     | file-hash-generator | live    |
+| Password Hash Generator | password-hash       | live    |
 
 ---
 
@@ -155,16 +155,17 @@ Status values:
 
 | Tool                    | Slug                    | Status  |
 | ----------------------- | ----------------------- | ------- |
-| Meta Tag Preview        | meta-tag-preview        | planned |
-| Open Graph Preview      | open-graph-preview      | planned |
-| Twitter Card Preview    | twitter-card-preview    | planned |
-| Keyword Density Checker | keyword-density         | planned |
-| SERP Snippet Generator  | serp-snippet-generator  | planned |
-| Robots.txt Generator    | robots-txt-generator    | planned |
-| Sitemap Generator       | sitemap-generator       | planned |
-| Canonical Tag Generator | canonical-tag-generator | planned |
-| UTM Builder             | utm-builder             | planned |
-| Redirect Checker        | redirect-checker        | planned |
+| Meta Tag Generator      | meta-tag-generator      | live    |
+| Meta Tag Preview        | meta-tag-preview        | live    |
+| Open Graph Preview      | open-graph-preview      | live    |
+| Twitter Card Preview    | twitter-card-preview    | live    |
+| Keyword Density Checker | keyword-density         | live    |
+| SERP Snippet Generator  | serp-snippet-generator  | live    |
+| Robots.txt Generator    | robots-txt-generator    | live    |
+| Sitemap Generator       | sitemap-generator       | live    |
+| Canonical Tag Generator | canonical-tag-generator | live    |
+| UTM Builder             | utm-builder             | live    |
+| Redirect Checker        | redirect-checker        | live    |
 
 ---
 
@@ -172,13 +173,13 @@ Status values:
 
 | Tool                  | Slug                  | Status  |
 | --------------------- | --------------------- | ------- |
-| CSV to Excel          | csv-to-excel          | planned |
-| Excel to CSV          | excel-to-csv          | planned |
-| Markdown to HTML      | markdown-to-html      | planned |
-| HTML to Markdown      | html-to-markdown      | planned |
-| YAML to JSON          | yaml-to-json          | planned |
-| JSON to YAML          | json-to-yaml          | planned |
-| Number Base Converter | base-converter        | planned |
-| Bytes Converter       | bytes-converter       | planned |
-| Temperature Converter | temperature-converter | planned |
-| Unit Converter        | unit-converter        | planned |
+| CSV to Excel          | csv-to-excel          | live    |
+| Excel to CSV          | excel-to-csv          | live    |
+| Markdown to HTML      | markdown-to-html      | live    |
+| HTML to Markdown      | html-to-markdown      | live    |
+| YAML to JSON          | yaml-to-json          | live    |
+| JSON to YAML          | json-to-yaml          | live    |
+| Number Base Converter | base-converter        | live    |
+| Bytes Converter       | bytes-converter       | live    |
+| Temperature Converter | temperature-converter | live    |
+| Unit Converter        | unit-converter        | live    |

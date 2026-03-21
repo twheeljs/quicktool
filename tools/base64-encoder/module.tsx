@@ -70,7 +70,7 @@ function Example() {
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`Hello QuickTool`}</pre>
         <p>Output:</p>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`SGVsbG8gVG9vbEh1Yg==`}</pre>
-        <p className="text-sm text-gray-700">Plain ASCII text becomes Base64.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Plain ASCII text becomes Base64.</p>
       </div>
       <div>
         <h3 className="text-base font-semibold">Example 2: Unicode</h3>
@@ -78,7 +78,7 @@ function Example() {
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`你好`}</pre>
         <p>Output:</p>
         <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`5L2g5aW9`}</pre>
-        <p className="text-sm text-gray-700">Non‑Latin characters encode correctly using UTF‑8.</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">Non‑Latin characters encode correctly using UTF‑8.</p>
       </div>
     </div>
   )

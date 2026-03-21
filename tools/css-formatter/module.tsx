@@ -45,9 +45,9 @@ function Example() {
     <div>
       <h3 className="text-base font-semibold">Example</h3>
       <p>Input:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`body{color:red}.btn{padding:8px}`}</pre>
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`body{color:red}.btn{padding:8px}`}</pre>
       <p>Output:</p>
-      <pre className="bg-gray-50 p-3 rounded border overflow-auto">{`body {
+      <pre className="bg-gray-50 dark:bg-gray-800 p-3 rounded border dark:border-gray-700 overflow-auto">{`body {
   color: red;
 }
 
