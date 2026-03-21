@@ -106,7 +106,7 @@ export function KeywordDensity() {
         <label className="flex items-center gap-2 ml-auto">
           <Checkbox
             checked={includeStopWords}
-            onCheckedChange={(checked) => setIncludeStopWords(!!checked)}
+            onChange={(e) => setIncludeStopWords(e.target.checked)}
           />
           Include stop words
         </label>

@@ -151,7 +151,7 @@ export function CsvToExcel() {
           />
         </div>
         <label className="flex items-center gap-2">
-          <Checkbox checked={hasHeader} onCheckedChange={(checked) => setHasHeader(!!checked)} />
+          <Checkbox checked={hasHeader} onChange={(e) => setHasHeader(e.target.checked)} />
           First row contains headers
         </label>
         <div className="text-gray-500 dark:text-gray-400">
