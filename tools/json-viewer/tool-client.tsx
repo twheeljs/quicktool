@@ -1,5 +1,5 @@
 "use client"
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent } from '@/components/ui/card'
@@ -10,15 +10,18 @@ const LS_KEY_INPUT = 'toolhub:json-viewer:input'
 const LS_KEY_SETTINGS = 'toolhub:json-viewer:settings'
 
 type IndentOption = '2' | '4' | 'tab'
+type ViewMode = 'code' | 'tree' | 'table'
 
 interface Settings {
   indent: IndentOption
   sortKeys: boolean
+  viewMode: ViewMode
 }
 
 const defaultSettings: Settings = {
   indent: '2',
-  sortKeys: false
+  sortKeys: false,
+  viewMode: 'code'
 }
 
 function parseJsonSafe(input: string) {
@@ -26,7 +29,6 @@ function parseJsonSafe(input: string) {
     return { data: JSON.parse(input), error: null }
   } catch (e: unknown) {
     const msg = e instanceof SyntaxError ? e.message : 'Invalid JSON'
-    // Extract position from error message if available
     const posMatch = msg.match(/position\s+(\d+)/i)
     const position = posMatch ? parseInt(posMatch[1], 10) : null
     return { data: null, error: { message: msg, position } }
@@ -56,6 +58,176 @@ function sortObjectKeys(obj: unknown): unknown {
   return obj
 }
 
+function getTypeLabel(value: unknown): string {
+  if (value === null) return 'null'
+  if (Array.isArray(value)) return 'array'
+  return typeof value
+}
+
+function getTypeColor(type: string): string {
+  const colors: Record<string, string> = {
+    string: 'text-green-600 dark:text-green-400',
+    number: 'text-blue-600 dark:text-blue-400',
+    boolean: 'text-purple-600 dark:text-purple-400',
+    null: 'text-gray-500',
+    array: 'text-orange-600 dark:text-orange-400',
+    object: 'text-teal-600 dark:text-teal-400'
+  }
+  return colors[type] || 'text-gray-700'
+}
+
+// Tree View Component
+function TreeNode({ name, value, depth = 0 }: { name?: string; value: unknown; depth?: number }) {
+  const [expanded, setExpanded] = useState(depth < 2)
+  const type = getTypeLabel(value)
+  const isExpandable = type === 'object' || type === 'array'
+  const childCount = isExpandable
+    ? type === 'array'
+      ? (value as unknown[]).length
+      : Object.keys(value as object).length
+    : 0
+
+  const renderValue = () => {
+    if (type === 'string') return <span className={getTypeColor(type)}>"{String(value)}"</span>
+    if (type === 'number') return <span className={getTypeColor(type)}>{String(value)}</span>
+    if (type === 'boolean') return <span className={getTypeColor(type)}>{String(value)}</span>
+    if (type === 'null') return <span className={getTypeColor(type)}>null</span>
+    if (type === 'array') return <span className={getTypeColor(type)}>[{childCount}]</span>
+    if (type === 'object') return <span className={getTypeColor(type)}>{'{'}{childCount}{'}'}</span>
+    return null
+  }
+
+  return (
+    <div className="font-mono text-sm">
+      <div
+        className={`flex items-center gap-1 py-0.5 px-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 cursor-default ${isExpandable ? 'cursor-pointer' : ''}`}
+        onClick={() => isExpandable && setExpanded(!expanded)}
+        style={{ paddingLeft: `${depth * 16 + 4}px` }}
+      >
+        {isExpandable ? (
+          <span className={`inline-block w-4 text-gray-400 transition-transform ${expanded ? 'rotate-90' : ''}`}>
+            ▶
+          </span>
+        ) : (
+          <span className="inline-block w-4" />
+        )}
+        {name !== undefined && <span className="text-gray-700 dark:text-gray-300">"{name}": </span>}
+        {isExpandable ? (
+          <>
+            {type === 'array' ? '[' : '{'}
+            {!expanded && <span className="text-gray-400">...{childCount} {type === 'array' ? 'items' : 'keys'}</span>}
+            {!expanded && (type === 'array' ? ']' : '}')}
+          </>
+        ) : (
+          renderValue()
+        )}
+      </div>
+      {isExpandable && expanded && (
+        <div>
+          {type === 'array'
+            ? (value as unknown[]).map((item, i) => (
+                <TreeNode key={i} name={String(i)} value={item} depth={depth + 1} />
+              ))
+            : Object.entries(value as object).map(([k, v]) => (
+                <TreeNode key={k} name={k} value={v} depth={depth + 1} />
+              ))}
+        </div>
+      )}
+      {isExpandable && expanded && (
+        <div style={{ paddingLeft: `${depth * 16 + 20}px` }} className="text-gray-400">
+          {type === 'array' ? ']' : '}'}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function TreeView({ data }: { data: unknown }) {
+  return (
+    <div className="overflow-auto max-h-[400px]">
+      <TreeNode value={data} />
+    </div>
+  )
+}
+
+// Table View Component
+function TableView({ data }: { data: unknown }) {
+  if (!Array.isArray(data)) {
+    return (
+      <div className="text-sm text-gray-500 p-4">
+        Table view is only available for JSON arrays of objects.
+      </div>
+    )
+  }
+
+  if (data.length === 0) {
+    return <div className="text-sm text-gray-500 p-4">Empty array</div>
+  }
+
+  // Get all unique keys from all objects
+  const allKeys = useMemo(() => {
+    const keys = new Set<string>()
+    data.forEach(item => {
+      if (item && typeof item === 'object') {
+        Object.keys(item).forEach(k => keys.add(k))
+      }
+    })
+    return Array.from(keys)
+  }, [data])
+
+  if (!data.every(item => item && typeof item === 'object' && !Array.isArray(item))) {
+    return (
+      <div className="text-sm text-gray-500 p-4">
+        Table view requires an array of objects (not nested arrays or primitives).
+      </div>
+    )
+  }
+
+  return (
+    <div className="overflow-auto max-h-[400px]">
+      <table className="w-full text-sm border-collapse">
+        <thead className="sticky top-0 bg-gray-50 dark:bg-gray-800">
+          <tr>
+            <th className="border px-2 py-1 text-left font-medium text-gray-500 w-12">#</th>
+            {allKeys.map(key => (
+              <th key={key} className="border px-2 py-1 text-left font-medium text-gray-500">
+                {key}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {data.map((item, i) => (
+            <tr key={i} className="hover:bg-gray-50 dark:hover:bg-gray-800">
+              <td className="border px-2 py-1 text-gray-400">{i + 1}</td>
+              {allKeys.map(key => (
+                <td key={key} className="border px-2 py-1">
+                  <CellValue value={(item as Record<string, unknown>)[key]} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+function CellValue({ value }: { value: unknown }) {
+  const type = getTypeLabel(value)
+  if (value === null || value === undefined) {
+    return <span className="text-gray-400 italic">null</span>
+  }
+  if (typeof value === 'object') {
+    return <span className="text-gray-500 text-xs">{type}</span>
+  }
+  if (typeof value === 'string') {
+    const display = value.length > 50 ? value.slice(0, 50) + '...' : value
+    return <span className={getTypeColor(type)}>"{display}"</span>
+  }
+  return <span className={getTypeColor(type)}>{String(value)}</span>
+}
+
 export function JsonViewer() {
   const [input, setInput] = useState('')
   const [settings, setSettings] = useState<Settings>(defaultSettings)
@@ -64,6 +236,7 @@ export function JsonViewer() {
   const saveTimer = useRef<number | null>(null)
   const debounceTimer = useRef<number | null>(null)
   const [debouncedInput, setDebouncedInput] = useState('')
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   // Load persisted input and settings
   useEffect(() => {
@@ -130,7 +303,7 @@ export function JsonViewer() {
     {
       "name": "JSON Viewer",
       "category": "json",
-      "features": ["pretty-print", "validate", "sort-keys"]
+      "features": ["pretty-print", "validate", "sort-keys", "tree-view", "table-view"]
     },
     {
       "name": "Base64 Decoder",
@@ -138,10 +311,10 @@ export function JsonViewer() {
       "features": ["decode", "encode"]
     }
   ],
-  "config": {
-    "indentSize": 2,
-    "sortKeys": false,
-    "theme": "auto"
+  "stats": {
+    "totalTools": 60,
+    "categories": 10,
+    "activeUsers": 1500
   }
 }`)
     setCopied(false)
@@ -162,6 +335,32 @@ export function JsonViewer() {
     } catch {}
   }
 
+  const onDownload = () => {
+    if (!pretty) return
+    const blob = new Blob([pretty], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'formatted.json'
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
+  const onFileUpload = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = (event) => {
+      const content = event.target?.result
+      if (typeof content === 'string') {
+        setInput(content)
+        setCopied(false)
+      }
+    }
+    reader.readAsText(file)
+    e.target.value = ''
+  }, [])
+
   const isEmpty = !input.trim()
   const hasError = parsed.error !== null
 
@@ -181,17 +380,49 @@ export function JsonViewer() {
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <Button onClick={onCopy} variant="outline" disabled={!pretty}>
-          {copied ? 'Copied!' : 'Copy Output'}
+          {copied ? 'Copied!' : 'Copy'}
+        </Button>
+        <Button onClick={onDownload} variant="outline" disabled={!pretty}>
+          Download
         </Button>
         <Button onClick={onMinify} variant="outline" disabled={hasError || isEmpty}>
           Minify
         </Button>
         <Button onClick={onClear} variant="outline">Clear</Button>
         <Button onClick={onSample} variant="outline">Sample</Button>
+        <Button
+          variant="outline"
+          onClick={() => fileInputRef.current?.click()}
+        >
+          Upload File
+        </Button>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept=".json,application/json"
+          onChange={onFileUpload}
+          className="hidden"
+        />
       </div>
 
       {/* Settings */}
       <div className="flex flex-wrap items-center gap-4 text-sm">
+        {/* View Mode Tabs */}
+        <div className="flex border rounded-md overflow-hidden">
+          {(['code', 'tree', 'table'] as ViewMode[]).map((mode) => (
+            <button
+              key={mode}
+              className={`px-3 py-1 text-xs font-medium transition-colors ${
+                settings.viewMode === mode
+                  ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900'
+                  : 'bg-white text-gray-600 hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+              }`}
+              onClick={() => setSettings(s => ({ ...s, viewMode: mode }))}
+            >
+              {mode.charAt(0).toUpperCase() + mode.slice(1)}
+            </button>
+          ))}
+        </div>
         <div className="flex items-center gap-2">
           <label htmlFor="indent-select">Indent:</label>
           <Select
@@ -210,7 +441,7 @@ export function JsonViewer() {
             checked={settings.sortKeys}
             onChange={(e) => setSettings(s => ({ ...s, sortKeys: e.target.checked }))}
           />
-          Sort keys alphabetically
+          Sort keys
         </label>
       </div>
 
@@ -243,7 +474,7 @@ export function JsonViewer() {
             value={input}
             onChange={(e) => { setInput(e.target.value); setCopied(false) }}
             aria-label="JSON input"
-            placeholder="Paste your JSON here..."
+            placeholder="Paste your JSON here or upload a file..."
             spellCheck={false}
           />
         </div>
@@ -258,6 +489,7 @@ export function JsonViewer() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
                   <p className="text-sm">Paste JSON to format</p>
+                  <p className="text-xs mt-1">or click "Upload File"</p>
                 </div>
               ) : hasError ? (
                 <div className="space-y-2">
@@ -285,9 +517,15 @@ export function JsonViewer() {
                   </div>
                 </div>
               ) : (
-                <pre className="overflow-auto whitespace-pre-wrap text-sm font-mono">
-                  {pretty}
-                </pre>
+                <>
+                  {settings.viewMode === 'code' && (
+                    <pre className="overflow-auto whitespace-pre-wrap text-sm font-mono max-h-[400px]">
+                      {pretty}
+                    </pre>
+                  )}
+                  {settings.viewMode === 'tree' && <TreeView data={parsed.data} />}
+                  {settings.viewMode === 'table' && <TableView data={parsed.data} />}
+                </>
               )}
             </CardContent>
           </Card>
