@@ -16,12 +16,14 @@ interface Settings {
   indent: IndentOption
   sortKeys: boolean
   viewMode: ViewMode
+  showLineNumbers: boolean
 }
 
 const defaultSettings: Settings = {
   indent: '2',
   sortKeys: false,
-  viewMode: 'code'
+  viewMode: 'code',
+  showLineNumbers: true
 }
 
 function parseJsonSafe(input: string) {
@@ -76,8 +78,118 @@ function getTypeColor(type: string): string {
   return colors[type] || 'text-gray-700'
 }
 
-// Tree View Component
-function TreeNode({ name, value, depth = 0 }: { name?: string; value: unknown; depth?: number }) {
+// Syntax Highlighted Code View
+function SyntaxHighlightedCode({ code, showLineNumbers }: { code: string; showLineNumbers: boolean }) {
+  const lines = code.split('\n')
+
+  const highlightLine = (line: string) => {
+    // Tokenize and highlight
+    const tokens: React.ReactNode[] = []
+    let remaining = line
+    let key = 0
+
+    while (remaining.length > 0) {
+      // String values
+      const stringMatch = remaining.match(/^("(?:[^"\\]|\\.)*")\s*:/)
+      if (stringMatch) {
+        tokens.push(<span key={key++} className="text-red-600 dark:text-red-400">{stringMatch[1]}</span>)
+        remaining = remaining.slice(stringMatch[1].length)
+        // Match colon
+        const colonMatch = remaining.match(/^(\s*:)/)
+        if (colonMatch) {
+          tokens.push(<span key={key++}>{colonMatch[1]}</span>)
+          remaining = remaining.slice(colonMatch[0].length)
+        }
+        continue
+      }
+
+      // String values (after colon)
+      const stringValMatch = remaining.match(/^("(?:[^"\\]|\\.)*")/)
+      if (stringValMatch) {
+        tokens.push(<span key={key++} className="text-green-600 dark:text-green-400">{stringValMatch[1]}</span>)
+        remaining = remaining.slice(stringValMatch[1].length)
+        continue
+      }
+
+      // Numbers
+      const numMatch = remaining.match(/^(-?\d+\.?\d*(?:[eE][+-]?\d+)?)/)
+      if (numMatch) {
+        tokens.push(<span key={key++} className="text-blue-600 dark:text-blue-400">{numMatch[1]}</span>)
+        remaining = remaining.slice(numMatch[1].length)
+        continue
+      }
+
+      // Booleans and null
+      const boolMatch = remaining.match(/^(true|false|null)\b/)
+      if (boolMatch) {
+        tokens.push(<span key={key++} className="text-purple-600 dark:text-purple-400">{boolMatch[1]}</span>)
+        remaining = remaining.slice(boolMatch[1].length)
+        continue
+      }
+
+      // Brackets and punctuation
+      const punctMatch = remaining.match(/^([\[\]{}:,])/)
+      if (punctMatch) {
+        tokens.push(<span key={key++} className="text-gray-700 dark:text-gray-300">{punctMatch[1]}</span>)
+        remaining = remaining.slice(1)
+        continue
+      }
+
+      // Whitespace
+      const wsMatch = remaining.match(/^(\s+)/)
+      if (wsMatch) {
+        tokens.push(<span key={key++}>{wsMatch[1]}</span>)
+        remaining = remaining.slice(wsMatch[1].length)
+        continue
+      }
+
+      // Any other character
+      tokens.push(<span key={key++}>{remaining[0]}</span>)
+      remaining = remaining.slice(1)
+    }
+
+    return tokens
+  }
+
+  const lineNumberWidth = String(lines.length).length * 0.6 + 1
+
+  return (
+    <div className="overflow-auto max-h-[400px] font-mono text-sm">
+      {lines.map((line, i) => (
+        <div key={i} className="flex hover:bg-gray-50 dark:hover:bg-gray-800/50">
+          {showLineNumbers && (
+            <span
+              className="flex-shrink-0 text-right text-gray-400 select-none pr-3 border-r border-gray-200 dark:border-gray-700"
+              style={{ width: `${lineNumberWidth}rem`, minWidth: '2rem' }}
+            >
+              {i + 1}
+            </span>
+          )}
+          <span className="flex-1 pl-3 whitespace-pre">
+            {highlightLine(line)}
+          </span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+// Tree View Component with path copy
+function TreeNode({
+  name,
+  value,
+  depth = 0,
+  path = '',
+  searchQuery,
+  onCopyPath
+}: {
+  name?: string
+  value: unknown
+  depth?: number
+  path?: string
+  searchQuery?: string
+  onCopyPath: (path: string) => void
+}) {
   const [expanded, setExpanded] = useState(depth < 2)
   const type = getTypeLabel(value)
   const isExpandable = type === 'object' || type === 'array'
@@ -87,8 +199,25 @@ function TreeNode({ name, value, depth = 0 }: { name?: string; value: unknown; d
       : Object.keys(value as object).length
     : 0
 
+  const currentPath = name !== undefined
+    ? path ? `${path}.${name}` : name
+    : path
+
+  // Check if this node or any child matches search
+  const matchesSearch = searchQuery && (
+    (name?.toLowerCase().includes(searchQuery.toLowerCase())) ||
+    (typeof value === 'string' && value.toLowerCase().includes(searchQuery.toLowerCase())) ||
+    (typeof value === 'number' && String(value).includes(searchQuery))
+  )
+
   const renderValue = () => {
-    if (type === 'string') return <span className={getTypeColor(type)}>"{String(value)}"</span>
+    if (type === 'string') {
+      const displayVal = String(value)
+      const highlighted = searchQuery
+        ? highlightMatch(displayVal, searchQuery)
+        : <span className={getTypeColor(type)}>"{displayVal}"</span>
+      return highlighted
+    }
     if (type === 'number') return <span className={getTypeColor(type)}>{String(value)}</span>
     if (type === 'boolean') return <span className={getTypeColor(type)}>{String(value)}</span>
     if (type === 'null') return <span className={getTypeColor(type)}>null</span>
@@ -97,10 +226,28 @@ function TreeNode({ name, value, depth = 0 }: { name?: string; value: unknown; d
     return null
   }
 
+  const highlightMatch = (text: string, query: string) => {
+    if (!query) return <span className={getTypeColor(type)}>"{text}"</span>
+    const lowerText = text.toLowerCase()
+    const lowerQuery = query.toLowerCase()
+    const idx = lowerText.indexOf(lowerQuery)
+    if (idx === -1) return <span className={getTypeColor(type)}>"{text}"</span>
+
+    return (
+      <span>
+        <span className={getTypeColor(type)}>"{text.slice(0, idx)}</span>
+        <span className="bg-yellow-200 dark:bg-yellow-800">{text.slice(idx, idx + query.length)}</span>
+        <span className={getTypeColor(type)}>{text.slice(idx + query.length)}"</span>
+      </span>
+    )
+  }
+
   return (
-    <div className="font-mono text-sm">
+    <div className={`font-mono text-sm ${matchesSearch ? 'bg-yellow-50 dark:bg-yellow-900/30' : ''}`}>
       <div
-        className={`flex items-center gap-1 py-0.5 px-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 cursor-default ${isExpandable ? 'cursor-pointer' : ''}`}
+        className={`flex items-center gap-1 py-0.5 px-1 rounded group ${
+          isExpandable ? 'cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800' : ''
+        }`}
         onClick={() => isExpandable && setExpanded(!expanded)}
         style={{ paddingLeft: `${depth * 16 + 4}px` }}
       >
@@ -111,30 +258,62 @@ function TreeNode({ name, value, depth = 0 }: { name?: string; value: unknown; d
         ) : (
           <span className="inline-block w-4" />
         )}
-        {name !== undefined && <span className="text-gray-700 dark:text-gray-300">"{name}": </span>}
+        {name !== undefined && (
+          <span className="text-red-600 dark:text-red-400">"{name}"</span>
+        )}
+        {name !== undefined && <span>: </span>}
         {isExpandable ? (
           <>
-            {type === 'array' ? '[' : '{'}
-            {!expanded && <span className="text-gray-400">...{childCount} {type === 'array' ? 'items' : 'keys'}</span>}
-            {!expanded && (type === 'array' ? ']' : '}')}
+            <span className="text-gray-700 dark:text-gray-300">{type === 'array' ? '[' : '{'}</span>
+            {!expanded && (
+              <>
+                <span className="text-gray-400">...{childCount} {type === 'array' ? 'items' : 'keys'}</span>
+                <span className="text-gray-700 dark:text-gray-300">{type === 'array' ? ']' : '}'}</span>
+              </>
+            )}
           </>
         ) : (
           renderValue()
+        )}
+        {currentPath && (
+          <button
+            className="ml-auto opacity-0 group-hover:opacity-100 text-xs text-gray-400 hover:text-gray-600 px-1"
+            onClick={(e) => { e.stopPropagation(); onCopyPath(currentPath) }}
+            title="Copy path"
+          >
+            ⎘
+          </button>
         )}
       </div>
       {isExpandable && expanded && (
         <div>
           {type === 'array'
             ? (value as unknown[]).map((item, i) => (
-                <TreeNode key={i} name={String(i)} value={item} depth={depth + 1} />
+                <TreeNode
+                  key={i}
+                  name={String(i)}
+                  value={item}
+                  depth={depth + 1}
+                  path={currentPath}
+                  searchQuery={searchQuery}
+                  onCopyPath={onCopyPath}
+                />
               ))
             : Object.entries(value as object).map(([k, v]) => (
-                <TreeNode key={k} name={k} value={v} depth={depth + 1} />
+                <TreeNode
+                  key={k}
+                  name={k}
+                  value={v}
+                  depth={depth + 1}
+                  path={currentPath}
+                  searchQuery={searchQuery}
+                  onCopyPath={onCopyPath}
+                />
               ))}
         </div>
       )}
       {isExpandable && expanded && (
-        <div style={{ paddingLeft: `${depth * 16 + 20}px` }} className="text-gray-400">
+        <div style={{ paddingLeft: `${depth * 16 + 20}px` }} className="text-gray-700 dark:text-gray-300">
           {type === 'array' ? ']' : '}'}
         </div>
       )}
@@ -142,16 +321,34 @@ function TreeNode({ name, value, depth = 0 }: { name?: string; value: unknown; d
   )
 }
 
-function TreeView({ data }: { data: unknown }) {
+function TreeView({
+  data,
+  searchQuery,
+  onCopyPath,
+  onExpandAll,
+  onCollapseAll
+}: {
+  data: unknown
+  searchQuery?: string
+  onCopyPath: (path: string) => void
+  onExpandAll: () => void
+  onCollapseAll: () => void
+}) {
   return (
-    <div className="overflow-auto max-h-[400px]">
-      <TreeNode value={data} />
+    <div>
+      <div className="flex gap-2 mb-2 text-xs">
+        <button onClick={onExpandAll} className="text-gray-500 hover:text-gray-700 underline">Expand all</button>
+        <button onClick={onCollapseAll} className="text-gray-500 hover:text-gray-700 underline">Collapse all</button>
+      </div>
+      <div className="overflow-auto max-h-[360px]">
+        <TreeNode value={data} onCopyPath={onCopyPath} searchQuery={searchQuery} />
+      </div>
     </div>
   )
 }
 
 // Table View Component
-function TableView({ data }: { data: unknown }) {
+function TableView({ data, searchQuery }: { data: unknown; searchQuery?: string }) {
   if (!Array.isArray(data)) {
     return (
       <div className="text-sm text-gray-500 p-4">
@@ -163,6 +360,20 @@ function TableView({ data }: { data: unknown }) {
   if (data.length === 0) {
     return <div className="text-sm text-gray-500 p-4">Empty array</div>
   }
+
+  // Filter data by search query
+  const filteredData = useMemo(() => {
+    if (!searchQuery) return data
+    const query = searchQuery.toLowerCase()
+    return data.filter(item => {
+      if (item && typeof item === 'object') {
+        return Object.values(item).some(v =>
+          String(v).toLowerCase().includes(query)
+        )
+      }
+      return false
+    })
+  }, [data, searchQuery])
 
   // Get all unique keys from all objects
   const allKeys = useMemo(() => {
@@ -183,26 +394,51 @@ function TableView({ data }: { data: unknown }) {
     )
   }
 
+  const highlightMatch = (text: string, query: string) => {
+    if (!query) return text
+    const lowerText = text.toLowerCase()
+    const lowerQuery = query.toLowerCase()
+    const idx = lowerText.indexOf(lowerQuery)
+    if (idx === -1) return text
+
+    return (
+      <>
+        {text.slice(0, idx)}
+        <span className="bg-yellow-200 dark:bg-yellow-800">{text.slice(idx, idx + query.length)}</span>
+        {text.slice(idx + query.length)}
+      </>
+    )
+  }
+
   return (
     <div className="overflow-auto max-h-[400px]">
+      {searchQuery && filteredData.length !== data.length && (
+        <div className="text-xs text-gray-500 p-2 bg-gray-50 dark:bg-gray-800">
+          Showing {filteredData.length} of {data.length} rows
+        </div>
+      )}
       <table className="w-full text-sm border-collapse">
-        <thead className="sticky top-0 bg-gray-50 dark:bg-gray-800">
+        <thead className="sticky top-0 bg-gray-50 dark:bg-gray-800 z-10">
           <tr>
             <th className="border px-2 py-1 text-left font-medium text-gray-500 w-12">#</th>
             {allKeys.map(key => (
               <th key={key} className="border px-2 py-1 text-left font-medium text-gray-500">
-                {key}
+                {searchQuery && key.toLowerCase().includes(searchQuery.toLowerCase()) ? (
+                  <span>
+                    {highlightMatch(key, searchQuery)}
+                  </span>
+                ) : key}
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {data.map((item, i) => (
+          {filteredData.map((item, i) => (
             <tr key={i} className="hover:bg-gray-50 dark:hover:bg-gray-800">
               <td className="border px-2 py-1 text-gray-400">{i + 1}</td>
               {allKeys.map(key => (
                 <td key={key} className="border px-2 py-1">
-                  <CellValue value={(item as Record<string, unknown>)[key]} />
+                  <CellValue value={(item as Record<string, unknown>)[key]} searchQuery={searchQuery} />
                 </td>
               ))}
             </tr>
@@ -213,7 +449,7 @@ function TableView({ data }: { data: unknown }) {
   )
 }
 
-function CellValue({ value }: { value: unknown }) {
+function CellValue({ value, searchQuery }: { value: unknown; searchQuery?: string }) {
   const type = getTypeLabel(value)
   if (value === null || value === undefined) {
     return <span className="text-gray-400 italic">null</span>
@@ -223,9 +459,29 @@ function CellValue({ value }: { value: unknown }) {
   }
   if (typeof value === 'string') {
     const display = value.length > 50 ? value.slice(0, 50) + '...' : value
-    return <span className={getTypeColor(type)}>"{display}"</span>
+    return (
+      <span className={getTypeColor(type)}>
+        "{searchQuery ? highlightMatch(display, searchQuery) : display}"
+      </span>
+    )
   }
   return <span className={getTypeColor(type)}>{String(value)}</span>
+}
+
+function highlightMatch(text: string, query: string) {
+  if (!query) return text
+  const lowerText = text.toLowerCase()
+  const lowerQuery = query.toLowerCase()
+  const idx = lowerText.indexOf(lowerQuery)
+  if (idx === -1) return text
+
+  return (
+    <>
+      {text.slice(0, idx)}
+      <span className="bg-yellow-200 dark:bg-yellow-800">{text.slice(idx, idx + query.length)}</span>
+      {text.slice(idx + query.length)}
+    </>
+  )
 }
 
 export function JsonViewer() {
@@ -233,6 +489,9 @@ export function JsonViewer() {
   const [settings, setSettings] = useState<Settings>(defaultSettings)
   const [activeTab, setActiveTab] = useState<'input' | 'output'>('input')
   const [copied, setCopied] = useState(false)
+  const [copiedPath, setCopiedPath] = useState<string | null>(null)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [treeExpanded, setTreeExpanded] = useState<Record<string, boolean>>({})
   const saveTimer = useRef<number | null>(null)
   const debounceTimer = useRef<number | null>(null)
   const [debouncedInput, setDebouncedInput] = useState('')
@@ -292,6 +551,7 @@ export function JsonViewer() {
   const onClear = () => {
     setInput('')
     setCopied(false)
+    setSearchQuery('')
   }
 
   const onSample = () => {
@@ -359,6 +619,21 @@ export function JsonViewer() {
     }
     reader.readAsText(file)
     e.target.value = ''
+  }, [])
+
+  const onCopyPath = useCallback((path: string) => {
+    navigator.clipboard.writeText(path)
+    setCopiedPath(path)
+    setTimeout(() => setCopiedPath(null), 2000)
+  }, [])
+
+  const onExpandAll = useCallback(() => {
+    // Force re-render with all expanded
+    setTreeExpanded({})
+  }, [])
+
+  const onCollapseAll = useCallback(() => {
+    setTreeExpanded({})
   }, [])
 
   const isEmpty = !input.trim()
@@ -443,7 +718,42 @@ export function JsonViewer() {
           />
           Sort keys
         </label>
+        {settings.viewMode === 'code' && (
+          <label className="flex items-center gap-2 cursor-pointer">
+            <Checkbox
+              checked={settings.showLineNumbers}
+              onChange={(e) => setSettings(s => ({ ...s, showLineNumbers: e.target.checked }))}
+            />
+            Line numbers
+          </label>
+        )}
       </div>
+
+      {/* Search */}
+      {!isEmpty && !hasError && (
+        <div className="flex items-center gap-2">
+          <input
+            type="text"
+            placeholder="Search in JSON..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="px-3 py-1 text-sm border rounded-md w-48 focus:outline-none focus:ring-2 focus:ring-gray-300 dark:bg-gray-800 dark:border-gray-600"
+          />
+          {searchQuery && (
+            <button
+              onClick={() => setSearchQuery('')}
+              className="text-xs text-gray-500 hover:text-gray-700"
+            >
+              Clear
+            </button>
+          )}
+          {copiedPath && (
+            <span className="text-xs text-green-600 ml-auto">
+              Copied: {copiedPath}
+            </span>
+          )}
+        </div>
+      )}
 
       {/* Mobile Tab Switcher */}
       <div className="flex md:hidden border-b">
@@ -519,12 +829,20 @@ export function JsonViewer() {
               ) : (
                 <>
                   {settings.viewMode === 'code' && (
-                    <pre className="overflow-auto whitespace-pre-wrap text-sm font-mono max-h-[400px]">
-                      {pretty}
-                    </pre>
+                    <SyntaxHighlightedCode code={pretty} showLineNumbers={settings.showLineNumbers} />
                   )}
-                  {settings.viewMode === 'tree' && <TreeView data={parsed.data} />}
-                  {settings.viewMode === 'table' && <TableView data={parsed.data} />}
+                  {settings.viewMode === 'tree' && (
+                    <TreeView
+                      data={parsed.data}
+                      searchQuery={searchQuery}
+                      onCopyPath={onCopyPath}
+                      onExpandAll={onExpandAll}
+                      onCollapseAll={onCollapseAll}
+                    />
+                  )}
+                  {settings.viewMode === 'table' && (
+                    <TableView data={parsed.data} searchQuery={searchQuery} />
+                  )}
                 </>
               )}
             </CardContent>
@@ -534,11 +852,14 @@ export function JsonViewer() {
 
       {/* Status bar */}
       {!isEmpty && !hasError && parsed.data !== null && (
-        <div className="text-xs text-gray-500">
+        <div className="text-xs text-gray-500 flex justify-between">
           <span>
             Size: {outputSize.toLocaleString()} bytes |{' '}
             {Array.isArray(parsed.data) ? `Array[${parsed.data.length}]` : typeof parsed.data === 'object' ? 'Object' : typeof parsed.data}
           </span>
+          {settings.viewMode === 'code' && (
+            <span>{pretty.split('\n').length} lines</span>
+          )}
         </div>
       )}
     </div>
